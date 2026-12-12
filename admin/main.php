@@ -71,6 +71,9 @@ $configurator = new Configurator();
 $icons        = $configurator->icons;
 
 $op = Request::getString('op', Request::getCmd('op', 'list', 'POST'), 'GET');
+// the poll forms show and take times in the user's time zone
+$userTimezone = ($GLOBALS['xoopsUser'] instanceof \XoopsUser) ? (float)$GLOBALS['xoopsUser']->timezone() : null;
+
 switch ($op) {
     case 'list':
     default:
@@ -239,9 +242,9 @@ switch ($op) {
 
         $currentTimestamp = time();
         $xuEndTimestamp   = strtotime(Request::getString('xu_end_time', null, 'POST'));
-        $endTimestamp     = empty($xuEndTimestamp) ? ($currentTimestamp + Constants::DEFAULT_POLL_DURATION) : userTimeToServerTime($xuEndTimestamp);
+        $endTimestamp     = empty($xuEndTimestamp) ? ($currentTimestamp + Constants::DEFAULT_POLL_DURATION) : userTimeToServerTime($xuEndTimestamp, $userTimezone);
         $xuStartTimestamp = strtotime(Request::getString('xu_start_time', null, 'POST'));
-        $startTimestamp   = empty($xuStartTimestamp) ? ($endTimestamp - Constants::DEFAULT_POLL_DURATION) : userTimeToServerTime($xuStartTimestamp);
+        $startTimestamp   = empty($xuStartTimestamp) ? ($endTimestamp - Constants::DEFAULT_POLL_DURATION) : userTimeToServerTime($xuStartTimestamp, $userTimezone);
 
         //  don't allow changing start time if there are votes in the log
         if (($startTimestamp < $pollObj->getVar('start_time')) && ($logHandler->getTotalVotesByPollId($pollId) > 0)) {
@@ -418,8 +421,8 @@ switch ($op) {
         $xuEndTimestamp   = strtotime(Request::getString('xu_end_time', null, 'POST'));
         $xuStartTimestamp = strtotime(Request::getString('xu_start_time', null, 'POST'));
 
-        $endTimestamp   = empty($xuEndTimestamp) ? (time() + Constants::DEFAULT_POLL_DURATION) : userTimeToServerTime($xuEndTimestamp);
-        $startTimestamp = empty($xuStartTimestamp) ? ($xuEndTimestamp - Constants::DEFAULT_POLL_DURATION) : userTimeToServerTime($xuStartTimestamp);
+        $endTimestamp   = empty($xuEndTimestamp) ? (time() + Constants::DEFAULT_POLL_DURATION) : userTimeToServerTime($xuEndTimestamp, $userTimezone);
+        $startTimestamp = empty($xuStartTimestamp) ? ($endTimestamp - Constants::DEFAULT_POLL_DURATION) : userTimeToServerTime($xuStartTimestamp, $userTimezone);
         $pollObj->setVar('end_time', $endTimestamp);
         $pollObj->setVar('start_time', $startTimestamp);
 
@@ -470,7 +473,7 @@ switch ($op) {
         $adminObject = Admin::getInstance();
         $adminObject->displayNavigation(basename(__FILE__));
 
-        $xuEndTimestamp     = userTimeToServerTime($pollObj->getVar('end_time'));
+        $xuEndTimestamp     = xoops_getUserTimestamp((int)$pollObj->getVar('end_time'));
         $xuEndFormattedTime = ucfirst(date(_MEDIUMDATESTRING, (int)$xuEndTimestamp));
 
         /**
@@ -643,7 +646,7 @@ switch ($op) {
                     } else {
                         echo "          <td class='{$class} center'>{$GLOBALS['xoopsConfig']['anonymous']}</td>\n";
                     }
-                    $xuLogTimestamp     = userTimeToServerTime($logVals['time']);
+                    $xuLogTimestamp     = xoops_getUserTimestamp((int)$logVals['time']);
                     $xuLogFormattedTime = ucfirst(date(_DATESTRING, (int)$xuLogTimestamp));
 
                     echo "          <td class='{$class} center'>{$xuLogFormattedTime}</td>\n" . "        </tr>\n";
