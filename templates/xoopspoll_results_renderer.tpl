@@ -11,7 +11,7 @@
         <tr>
             <td class='head right italic x-small' colspan='2'><{$poll.end_text}></td>
         </tr>
-        <{if '' != $visible_msg}>
+        <{if '' != $visible_msg|default:''}>
             <tr>
                 <td class='even center bold' colspan='2'><{$visible_msg}></td>
             </tr>
