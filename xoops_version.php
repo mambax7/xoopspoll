@@ -44,7 +44,7 @@ $moduleDirNameUpper = \mb_strtoupper($moduleDirName);
 // ------------------- Information ------------------- /
 $modversion = [
     'version'             => '2.1.0',
-    'module_status'       => 'Beta 3',
+    'module_status'       => 'RC1',
     'release_date'        => '2025/03/24',
     'name'                => _MI_XOOPSPOLL_NAME,
     'description'         => _MI_XOOPSPOLL_DESC,
@@ -78,7 +78,7 @@ $modversion = [
     'module_website_url'  => 'www.xoops.org',
     'module_website_name' => 'XOOPS Project',
     // ------------------- Min Requirements -------------------
-    'min_php'             => '7.4',
+    'min_php'             => '8.2',
     'min_xoops'           => '2.5.11',
     'min_admin'           => '1.2',
     'min_db'              => ['mysql' => '5.5'],
