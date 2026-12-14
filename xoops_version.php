@@ -45,13 +45,13 @@ $moduleDirNameUpper = \mb_strtoupper($moduleDirName);
 $modversion = [
     'version'             => '2.1.0',
     'module_status'       => 'RC1',
-    'release_date'        => '2025/03/24',
+    'release_date'        => '2026/12/14',
     'name'                => _MI_XOOPSPOLL_NAME,
     'description'         => _MI_XOOPSPOLL_DESC,
     'official'            => 0,     //1 indicates official XOOPS module supported by XOOPS Dev Team, 0 means 3rd party supported
     'author'              => 'Kazumi Ono, modified by Mazarin',
     'credits'             => 'XOOPS Development Team, Mamba, ZySpec',
-    'author_mail'         => 'author-email',
+    'author_mail'         => '',
     'author_website_url'  => 'https://xoops.org',
     'author_website_name' => 'XOOPS',
     'license'             => 'GPL 2.0 or later',
@@ -59,7 +59,7 @@ $modversion = [
     // ------------------- Folders & Files -------------------
     'release_info'        => 'Changelog',
     'release_file'        => XOOPS_URL . "/modules/$moduleDirName/docs/changelog.txt",
-    'manual'              => 'link to manual file',
+    'manual'              => 'Installation guide',
     'manual_file'         => XOOPS_URL . "/modules/$moduleDirName/docs/install.txt",
     // images
     'image'               => 'assets/images/logoModule.png',

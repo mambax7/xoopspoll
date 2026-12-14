@@ -1,25 +1,26 @@
-![alt XOOPS CMS](https://xoops.org/images/logoXoopsPhp81.png)
-## XoopsPoll module for [XOOPS CMS 2.5.9+](https://xoops.org)
+# XoopsPoll 2.1.0 RC1
 
-[![XOOPS CMS Module](https://img.shields.io/badge/XOOPS%20CMS-Module-blue.svg)](https://xoops.org)
-[![Software License](https://img.shields.io/badge/license-GPL-brightgreen.svg?style=flat)](https://www.gnu.org/licenses/gpl-2.0.html)
+Create single-choice or multiple-choice polls, control voting periods and display results on your site.
 
-[![Scrutinizer Code Quality](https://img.shields.io/scrutinizer/g/mambax7/xoopspoll.svg?style=flat)](https://scrutinizer-ci.com/g/XoopsModules25x/xoopspoll/?branch=master)
-[![Codacy Badge](https://api.codacy.com/project/badge/grade/85a08057185d440e9ca996303d3e3c26)](https://www.codacy.com/app/mambax7/xoopspoll_2)
-[![Code Climate](https://img.shields.io/codeclimate/github/mambax7/xoopspoll.svg?style=flat)](https://codeclimate.com/github/XoopsModules25x/xoopspoll)
-[![Latest Pre-Release](https://img.shields.io/github/tag/XoopsModules25x/xoopspoll.svg?style=flat)](https://github.com/XoopsModules25x/xoopspoll/tags/)
-[![Latest Version](https://img.shields.io/github/release/XoopsModules25x/xoopspoll.svg?style=flat)](https://github.com/XoopsModules25x/xoopspoll/releases/)
+**Requires PHP 8.2 or later and XOOPS 2.5.11 or later.** This release candidate is intended for testing.
 
-**XoopsPolls** module for [XOOPS CMS](https://xoops.org) can be used to display interactive survey forms on your site. Each poll can display a question on which visitors can ‘vote’.
+## Installation
 
-[![Tutorial Available](https://xoops.org/images/tutorial-available-blue.svg)](https://xoops.gitbook.io/xoopspoll-tutorial/) Tutorial: see [GitBook](https://xoops.gitbook.io/xoops-xoopspoll-tutorial/).
-To contribute to the Tutorial, [fork it on GitHub](https://github.com/XoopsDocs/xoopspoll-tutorial)
+Extract the source ZIP and rename the directory containing `xoops_version.php` to `xoopspoll`. Place it in `htdocs/modules/` and install or update **XoopsPoll** in System → Modules. Back up your database and uploads before updating. Import sample data only on a disposable site because it can replace existing data.
 
-[![Translations on Transifex](https://xoops.org/images/translations-transifex-blue.svg)](https://www.transifex.com/xoops)
+[Installation and configuration](docs/readme.txt) · [Release history](docs/changelog.txt) · [License](LICENSE)
 
-Please visit us on https://xoops.org
+## Changes in RC1
 
-Current and upcoming "next generation" versions of XOOPS CMS are crafted on GitHub at: https://github.com/XOOPS
+- Require confirmation on the poll page when a vote arrives without a valid form token. Count the vote once after confirmation.
+- Correct single and multiple choice forms, anonymous voting and removal of votes and options.
+- Use the administrator’s time zone when editing poll times.
+- Set the minimum PHP version to 8.2.
 
+## Testing
 
+Tested on XOOPS 2.7.5 RC1 with PHP 8.2. The poll index and all ten voting regression checks passed. Separate testing on XOOPS 2.5.11.5 is pending.
 
+[Report a problem](https://github.com/mambax7/xoopspoll/issues) with your module, XOOPS, PHP and database versions, the affected user group, and steps to reproduce it.
+
+[Module tutorial](https://github.com/XoopsDocs/xoopspoll-tutorial) · [Translations](https://github.com/XoopsLanguages) · [XOOPS](https://xoops.org/)

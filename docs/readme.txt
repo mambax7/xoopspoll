@@ -1,40 +1,45 @@
-Read Me First
-=============
+XoopsPoll 2.1.0 RC1
+===================
+14 December 2026
 
-Description
-------------
-The Polls module can be used to display interactive survey forms on your site. Each poll can display a question on which visitors can ‘vote’. This can be a valuable way to collect feedback from your community. Polls can be configured to allow single or multiple choices and visitors can view the ‘results’ to date.
+Create single-choice or multiple-choice polls, control voting periods and display results on your site.
 
-Requirements
-------------------
+Requires PHP 8.2 or later and XOOPS 2.5.11 or later.
+Use a database supported by your XOOPS installation.
 
-- PHP version:   7.1+
-- XOOPS version: 2.5.10+
-- MySQL version: 5.5+
-- ModuleClasses: 1.2 in /Frameworks
-
-Install/uninstall
-------------------
-No special measures necessary, follow the standard installation process – extract the /xoopspoll folder into the ../modules directory. Install the module through Admin -> System Module -> Modules.
-
-Detailed instructions on installing modules are available in the XOOPS Operations Manual (https://goo.gl/adT2i)
-
-Operating instructions
+Installation and updates
 ------------------------
-To set up this module you need to:
+1. Use a test site for this release candidate. Before an update, back up
+   the database, module directory and uploads. Test restoring them together.
+2. Extract the ZIP. Rename the folder containing xoops_version.php to
+   xoopspoll and place it under the site's modules directory. Check that
+   modules/xoopspoll/xoops_version.php exists without an extra directory.
+3. In Administration, open System > Modules. Install XoopsPoll on a new site
+   or update the existing module. Do not uninstall it to perform an update.
+4. Review preferences and group permissions. Clear the caches through
+   System > Maintenance and test with a non-administrator account.
 
-i)   Configure your preferences for the module (see ‘Preferences’) and optionally the Poll block if you intend to use it (see ‘Blocks’)
+Import sample data only on a disposable site. The import can replace
+existing content and permissions. Skip it when testing an upgrade with
+a populated database.
 
-ii)  Enter your poll details – including the question and possible answers
+First poll
+----------
+Create a poll in administration. Enter the question and options, choose
+single or multiple answers, and verify the start and end times in your
+account's time zone. Choose whether guests may vote. Grant module access
+to the intended groups and set block rights if the poll block is enabled.
 
-iii) Check that you have given your user groups the necessary module and block access rights to use this module. Group permissions are set through the Administration Menu -> System -> Groups.
+Test a vote on the poll page. A cached form may send the visitor to a
+confirmation page with the selection preserved. The vote counts once
+after confirmation. Check the totals and the result shown to a visitor.
 
-Detailed instructions on configuring the access rights for user groups are available in the XOOPS Operations Manual (https://goo.gl/adT2i)
+NewBB integration
+-----------------
+NewBB 5.1.0 supports XoopsPoll directly. Install and activate XoopsPoll
+and select it in NewBB preferences. Do not overwrite NewBB files with
+patches for older forum versions. Back up polls, choices and voting
+records before an update and compare the totals afterwards.
 
-Tutorial
------------
-You can find a more detailed Tutorial here: http://goo.gl/bxYAI
-
-Known Issues
-------------
-The interface code to cbb/newbb has not been updated/completed to allow creating/editing polls from within forums.
+See docs/changelog.txt for the release history.
+https://github.com/mambax7/xoopspoll/issues
