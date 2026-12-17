@@ -19,10 +19,13 @@
  */
 function xoops_module_pre_install_xoopspoll(\XoopsModule $module): bool
 {
-    //    $db = \XoopsDatabaseFactory::getDatabaseConnection();
-    $retVal = true;
+    $minimum = (string) $module->getInfo('min_xoops');
+    if (!preg_match('/\b\d+\.\d+\.\d+/', XOOPS_VERSION, $version) || version_compare($version[0], $minimum, '<')) {
+        $module->setErrors(sprintf('XoopsPoll requires XOOPS %s or later (%s installed).', $minimum, XOOPS_VERSION));
+        return false;
+    }
 
-    return $retVal;
+    return true;
 }
 
 /**

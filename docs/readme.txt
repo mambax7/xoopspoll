@@ -4,7 +4,7 @@ XoopsPoll 2.1.0 RC1
 
 Create single-choice or multiple-choice polls, control voting periods and display results on your site.
 
-Requires PHP 8.2 or later and XOOPS 2.5.11 or later.
+Requires PHP 8.2 or later and XOOPS 2.7.5 or later.
 Use a database supported by your XOOPS installation.
 
 Installation and updates

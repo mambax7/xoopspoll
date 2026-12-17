@@ -2,7 +2,7 @@
 
 Create single-choice or multiple-choice polls, control voting periods and display results on your site.
 
-**Requires PHP 8.2 or later and XOOPS 2.5.11 or later.** This release candidate is intended for testing.
+**Requires PHP 8.2 or later and XOOPS 2.7.5 or later.** This release candidate is intended for testing.
 
 ## Installation
 
@@ -19,7 +19,7 @@ Extract the source ZIP and rename the directory containing `xoops_version.php` t
 
 ## Testing
 
-Tested on XOOPS 2.7.5 RC1 with PHP 8.2. The poll index and all ten voting regression checks passed. Separate testing on XOOPS 2.5.11.5 is pending.
+Tested on XOOPS 2.7.5 RC1 with PHP 8.2. The poll index and all ten voting regression checks passed.
 
 [Report a security concern privately](https://github.com/mambax7/xoopspoll/security/advisories/new). Keep sensitive details out of public issues.
 

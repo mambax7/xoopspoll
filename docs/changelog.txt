@@ -1,5 +1,9 @@
 <h1>XoopsPoll changelog</h1>
 
+<h2>2.1.0 RC2 [Unreleased]</h2>
+
+- Require XOOPS 2.7.5 or later and stop installation on older versions before any database changes.
+
 <h2>2.1.0 RC1 [2026-12-14]</h2>
 
 XOOPS 2.5.11+, PHP 8.2+
