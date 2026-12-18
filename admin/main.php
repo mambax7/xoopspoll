@@ -74,6 +74,11 @@ $op = Request::getString('op', Request::getCmd('op', 'list', 'POST'), 'GET');
 // the poll forms show and take times in the user's time zone
 $userTimezone = ($GLOBALS['xoopsUser'] instanceof \XoopsUser) ? (float)$GLOBALS['xoopsUser']->timezone() : null;
 
+if (in_array($op, ['update', 'delete_ok', 'restart_ok', 'quickupdate', 'clone_ok'], true) && !Helper::verifiedPost()) {
+    redirect_header($_SERVER['SCRIPT_NAME'], Constants::REDIRECT_DELAY_MEDIUM, _NOPERM);
+    return;
+}
+
 switch ($op) {
     case 'list':
     default:
@@ -227,9 +232,6 @@ switch ($op) {
         require_once __DIR__ . '/admin_footer.php';
         exit();
     case 'update':
-        if (!$GLOBALS['xoopsSecurity']->check()) {
-            redirect_header($_SERVER['SCRIPT_NAME'], Constants::REDIRECT_DELAY_MEDIUM, implode('<br>', $GLOBALS['xoopsSecurity']->getErrors()));
-        }
 
         $optionHandler = $helper->getHandler('Option');
         $logHandler    = $helper->getHandler('Log');
@@ -315,6 +317,7 @@ switch ($op) {
         xoops_template_clear_module_cache($GLOBALS['xoopsModule']->getVar('mid'));
         redirect_header($_SERVER['SCRIPT_NAME'] . '?op=list', Constants::REDIRECT_DELAY_SHORT, _AM_XOOPSPOLL_DBUPDATED);
         break;
+    case 'clone':
     case 'delete':
         $pollId      = Request::getInt('poll_id', 0);
         $pollHandler = $helper->getHandler('Poll');
@@ -327,19 +330,16 @@ switch ($op) {
         $adminObject->displayNavigation(basename(__FILE__));
         xoops_confirm(
             [
-                'op'      => 'delete_ok',
+                'op'      => $op . '_ok',
                 'poll_id' => $pollId,
             ],
             $_SERVER['SCRIPT_NAME'],
-            sprintf(_AM_XOOPSPOLL_RUSUREDEL, htmlspecialchars($pollObj->getVar('question'), ENT_QUOTES | ENT_HTML5))
+            sprintf($op === 'clone' ? _AM_XOOPSPOLL_CONFIRM_CLONE : _AM_XOOPSPOLL_RUSUREDEL, htmlspecialchars($pollObj->getVar('question'), ENT_QUOTES | ENT_HTML5))
         );
         require_once __DIR__ . '/admin_footer.php';
         //    xoops_cp_footer();
         exit();
     case 'delete_ok':
-        if (!$GLOBALS['xoopsSecurity']->check()) {
-            redirect_header($_SERVER['SCRIPT_NAME'], Constants::REDIRECT_DELAY_MEDIUM, implode('<br>', $GLOBALS['xoopsSecurity']->getErrors()));
-        }
         $pollHandler = $helper->getHandler('Poll');
         $pollId      = Request::getInt('poll_id', 0, 'POST');
         if ($pollHandler->deleteAll(new \Criteria('poll_id', $pollId, '='))) {
@@ -407,9 +407,6 @@ switch ($op) {
         require_once __DIR__ . '/admin_footer.php';
         exit();
     case 'restart_ok':
-        if (!$GLOBALS['xoopsSecurity']->check()) {
-            redirect_header($_SERVER['SCRIPT_NAME'], Constants::REDIRECT_DELAY_MEDIUM, implode('<br>', $GLOBALS['xoopsSecurity']->getErrors()));
-        }
         $pollId = Request::getInt('poll_id', 0, 'POST');
         if (empty($pollId)) {
             redirect_header($_SERVER['SCRIPT_NAME'], Constants::REDIRECT_DELAY_SHORT, _AM_XOOPSPOLL_ERROR_INVALID_POLLID);
@@ -509,10 +506,10 @@ switch ($op) {
              . "        <tfoot></tfoot>\n"
              . "        <tbody>\n"
              . "        <tr class='bg1'>\n"
-             . "          <td class='center'>"
+             . "          <td class='center' dir='auto'>"
              . $pollObj->getVar('question')
              . "</td>\n"
-             . "          <td class='center'>"
+             . "          <td class='center' dir='auto'>"
              . $pollObj->getVar('description')
              . "</td>\n"
              . "          <td class='center'>"
@@ -612,7 +609,7 @@ switch ($op) {
                     $logVals  = $thisLog->getValues();
                     $option   = $optionHandler->get($logVals['option_id']);
                     $remoteIp = $luhConfig ? Utility::getHostByAddrWithCache($logVals['ip']) : $logVals['ip'];
-                    echo "        <tr class='bg1'>\n" . "          <td class='{$class} center'>{$logVals['log_id']}</td>\n" . "          <td class='{$class}'>" . $option->getVar('option_text') . "</td>\n" . "          <td class='{$class} center'>{$remoteIp}</td>\n";
+                    echo "        <tr class='bg1'>\n" . "          <td class='{$class} center'>{$logVals['log_id']}</td>\n" . "          <td class='{$class}' dir='auto'>" . $option->getVar('option_text') . "</td>\n" . "          <td class='{$class} center'>{$remoteIp}</td>\n";
 
                     if (0 !== $logVals['user_id']) {
                         $user  = new \XoopsUser($logVals['user_id']);
@@ -676,8 +673,7 @@ switch ($op) {
         if ($count) {
             $pollHandler = $helper->getHandler('Poll');
             $criteria    = new \CriteriaCompo();
-            $idString    = '(' . implode(',', $pollId) . ')';
-            $criteria->add(new \Criteria('poll_id', $idString, 'IN'));
+            $criteria->add(new \Criteria('poll_id', $pollId, 'IN'));
             $pollObjs = $pollHandler->getAll($criteria);
 
             // get display variables from form POST
@@ -704,12 +700,15 @@ switch ($op) {
             redirect_header($_SERVER['SCRIPT_NAME'], Constants::REDIRECT_DELAY_SHORT, _AM_XOOPSPOLL_NOTHING_HERE);
         }
         break;
-    // added cloning capability in v 1.40
-    case 'clone':
+    case 'clone_ok':
         $pollHandler   = $helper->getHandler('Poll');
         $optionHandler = $helper->getHandler('Option');
-        $pollId        = Request::getInt('poll_id', 0);
+        $pollId        = Request::getInt('poll_id', 0, 'POST');
         $pollObj       = $pollHandler->get($pollId);
+        if ($pollId < 1 || !$pollObj instanceof Poll) {
+            redirect_header($_SERVER['SCRIPT_NAME'], Constants::REDIRECT_DELAY_SHORT, _AM_XOOPSPOLL_ERROR_INVALID_POLLID);
+            return;
+        }
         $origValues    = $pollObj->getValues();
         unset($origValues['poll_id']);
         $pollDuration = $origValues['end_time'] - $origValues['start_time'];

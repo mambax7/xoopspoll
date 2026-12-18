@@ -23,7 +23,7 @@ On a disposable installation, enable the sample buttons in Preferences and open 
 
 ## Testing
 
-Run `php -d zend.assertions=1 tests/check-club.php` from the installed module. For the ballot test, require `tests/check-ballots.php` in a CLI process and call `checkBallots($connection, $htdocs)` with a mysqli connection to an empty disposable MariaDB database and the path to the XOOPS web root.
+Run `php -d zend.assertions=1 tests/check-club.php` and `php -d zend.assertions=1 tests/check-forms.php` from the installed module. For the ballot test, require `tests/check-ballots.php` in a CLI process and call `checkBallots($connection, $htdocs)` with a mysqli connection to an empty disposable MariaDB database and the path to the XOOPS web root.
 
 [Report a security concern privately](https://github.com/mambax7/xoopspoll/security/advisories/new). Keep sensitive details out of public issues.
 

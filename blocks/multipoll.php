@@ -101,8 +101,7 @@ function xoopspollBlockMultiShow(array $options): array
                     $tcriteria[] = $t['poll_id'];
                 }
                 if (!empty($tcriteria)) {
-                    $tstring = '(' . implode(',', $tcriteria) . ')';
-                    $criteria->add(new \Criteria('poll_id', $tstring, 'NOT IN'));
+                    $criteria->add(new \Criteria('poll_id', array_map('intval', $tcriteria), 'NOT IN'));
                 }
             }
             unset($topicHandler, $tFields, $tArray);

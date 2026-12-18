@@ -66,8 +66,8 @@ switch ($op) {
     case 'umfrage':
         $ok = Request::getString('ok', Constants::CONFIRM_NOT_OK, 'POST');
         if ($ok) {
-            if (!$GLOBALS['xoopsSecurity']->check()) {
-                redirect_header($_SERVER['SCRIPT_NAME'], Constants::REDIRECT_DELAY_MEDIUM, implode('<br>', $GLOBALS['xoopsSecurity']->getErrors()));
+            if (!Helper::verifiedPost()) {
+                redirect_header($_SERVER['SCRIPT_NAME'], Constants::REDIRECT_DELAY_MEDIUM, _NOPERM);
             }
             // first check to see if umfrage module is installed and active
             /** @var \XoopsModuleHandler $moduleHandler */

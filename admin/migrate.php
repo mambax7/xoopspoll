@@ -32,7 +32,8 @@
 use Xmf\Module\Admin;
 use Xmf\Request;
 use XoopsModules\Xoopspoll\{
-    Common
+    Common,
+    Helper
 };
 
 /** @var Admin $adminObject */
@@ -41,8 +42,10 @@ xoops_cp_header();
 
 $adminObject->displayNavigation(basename(__FILE__));
 
+$token = $GLOBALS['xoopsSecurity']->getTokenHTML();
 echo <<<EOF
     <form method="post" class="form-inline">
+    {$token}
     <div class="form-group">
     <input name="show" class="btn btn-default" type="submit" value="Show SQL">
     </div>
@@ -71,6 +74,11 @@ $op        = !empty($opSchema) ? 'schema' : $op;
 
 $message = '';
 
+if (in_array($op, ['migrate', 'confirmwrite'], true) && !Helper::verifiedPost()) {
+    redirect_header('migrate.php', 3, _NOPERM);
+    return;
+}
+
 switch ($op) {
     case 'show':
     default:
@@ -91,11 +99,8 @@ switch ($op) {
         xoops_confirm(['op' => 'confirmwrite'], 'migrate.php', constant('CO_' . $moduleDirNameUpper . '_' . 'MIGRATE_WARNING'), constant('CO_' . $moduleDirNameUpper . '_' . 'CONFIRM'));
         break;
     case 'confirmwrite':
-        if ($GLOBALS['xoopsSecurity']->check()) {
-            $migrator->saveCurrentSchema();
-
-            $message = constant('CO_' . $moduleDirNameUpper . '_' . 'MIGRATE_SCHEMA_OK');
-        }
+        $migrator->saveCurrentSchema();
+        $message = constant('CO_' . $moduleDirNameUpper . '_' . 'MIGRATE_SCHEMA_OK');
         break;
 }
 

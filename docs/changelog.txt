@@ -2,6 +2,8 @@
 
 <h2>2.1.0 RC2 [Unreleased]</h2>
 
+- Verify submitted admin forms, confirm poll cloning and retain the confirmation step for votes from cached blocks.
+- Use integer lists when filtering forum polls and updating the poll list.
 - Choose Harbor Photo Club in English or Arabic or the Classic English sample through ModuleTools. Club dates follow the import date.
 - Validate every choice before voting, serialize ballots per poll and recount from the vote log. Undo incomplete ballots on a database error.
 - Require XOOPS 2.7.5 or later and stop installation on older versions before any database changes.

@@ -90,8 +90,7 @@ function xoopspollBlockSinglepollShow($options): array
                         $tcriteria[] = $t['poll_id'];
                     }
                     if (!empty($tcriteria)) {
-                        $tstring  = '(' . implode(',', $tcriteria) . ')';
-                        $criteria = new \Criteria('poll_id', $tstring, 'NOT IN');
+                        $criteria = new \Criteria('poll_id', array_map('intval', $tcriteria), 'NOT IN');
                     }
                 }
                 unset($topicHandler, $tFields, $tArray);
@@ -99,13 +98,11 @@ function xoopspollBlockSinglepollShow($options): array
             unset($newbbModule);
         }
 
-        if ($pollHandler->getCount($criteria) > 0) {
-            $pollIdArray = $pollHandler->getIds();
-            $thisId      = array_shift($pollIdArray);
-            $pollObj     = $pollHandler->get($thisId);
-        } else {
+        $pollIdArray = $pollHandler->getIds($criteria);
+        if (!$pollIdArray) {
             return $block;
         }
+        $pollObj = $pollHandler->get(array_shift($pollIdArray));
     } else {
         $pollObj = $pollHandler->get((int)$options[1]);
     }
@@ -285,8 +282,7 @@ function xoopspollBlockSinglepollEdit(mixed $options): string
                     $tcriteria[] = $t['poll_id'];
                 }
                 if (!empty($tcriteria)) {
-                    $tstring = '(' . implode(',', $tcriteria) . ')';
-                    $criteria->add(new \Criteria('poll_id', $tstring, 'NOT IN'));
+                    $criteria->add(new \Criteria('poll_id', array_map('intval', $tcriteria), 'NOT IN'));
                 }
             }
             unset($topicHandler, $tFields, $tArray);

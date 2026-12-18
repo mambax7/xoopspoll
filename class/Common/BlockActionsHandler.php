@@ -50,7 +50,7 @@ class BlockActionsHandler
         $blockData->bvisible       = Request::getString('bvisible', '0', 'POST');
         $blockData->bmodule        = Request::getArray('bmodule', [], 'POST');
         $blockData->btitle         = Request::getString('btitle', '', 'POST');
-        $blockData->bcachetime     = Request::getArray('bcachetime', [], 'POST');
+        $blockData->bcachetime     = Request::getString('bcachetime', '0', 'POST');
         $blockData->groups         = Request::getArray('groups', [], 'POST');
         $blockData->options        = Request::getArray('options', [], 'POST');
         $blockData->submitblock    = Request::getString('submitblock', '', 'POST');
@@ -74,18 +74,26 @@ class BlockActionsHandler
     public function handleActions(BlockData $blockData)
     {
         $moduleDirNameUpper = \mb_strtoupper(Helper::getInstance()->getDirname());
-        $bid = Request::getArray('bid', []);
+        $write = in_array($blockData->op, ['edit_ok', 'clone_ok'], true)
+            || ($blockData->op === 'delete' && $blockData->ok === 1);
+        // orderBlock consumes its own token.
+        if (($write && !Helper::verifiedPost()) || ($blockData->op === 'order' && Request::getMethod() !== 'POST')) {
+            \redirect_header('blocksadmin.php', 3, \_NOPERM);
+            return;
+        }
+        $bid = Request::getInt('bid', 0, $write ? 'POST' : 'GET');
+        if ($write && $bid < 1) {
+            \redirect_header('blocksadmin.php', 3, \_AM_BLOCK_EDIT_ID_ERROR);
+            return;
+        }
 
         switch ($blockData->op) {
             case 'order':
-                $blockData->bid        = Request::getArray('bid', []);
-                $blockData->titleArray = Request::getArray('title', [], 'POST');
-                // Fill in other properties from the request
                 $this->processOrderBlockAction($blockData);
                 break;
 
             case 'clone':
-                $this->blocksadmin->cloneBlock((int)$bid);
+                $this->blocksadmin->cloneBlock($bid);
                 break;
 
             case 'delete':
@@ -99,18 +107,18 @@ class BlockActionsHandler
 
             case 'edit':
                 if ($bid > 0) {
-                    $this->blocksadmin->editBlock((int)$bid[0]);
+                    $this->blocksadmin->editBlock($bid);
                 } else {
                     $this->helper->redirect('admin/blocksadmin.php', 3, _AM_BLOCK_EDIT_ID_ERROR);
                 }
                 break;
 
             case 'edit_ok':
-                $this->blocksadmin->updateBlock((int)$bid[0], $blockData->btitle, $blockData->bside, $blockData->bweight, $blockData->bvisible, (string)$blockData->bcachetime, $blockData->bmodule, $blockData->options, $blockData->groups);
+                $this->blocksadmin->updateBlock($bid, $blockData->btitle, $blockData->bside, $blockData->bweight, $blockData->bvisible, $blockData->bcachetime, $blockData->bmodule, $blockData->options, $blockData->groups);
                 break;
 
             case 'clone_ok':
-                $this->blocksadmin->isBlockCloned((int)$bid[0], $blockData->bside, $blockData->bweight, $blockData->bvisible, (string)$blockData->bcachetime[0], $blockData->bmodule, $blockData->options, $blockData->groups, true);
+                $this->blocksadmin->isBlockCloned($bid, $blockData->bside, $blockData->bweight, $blockData->bvisible, $blockData->bcachetime, $blockData->bmodule, $blockData->options, $blockData->groups, true);
                 break;
 
             case 'list':
@@ -126,13 +134,13 @@ class BlockActionsHandler
 
     public function processOrderBlockAction(BlockData $blockData)
     {
-        $blockData->bid           = Request::getArray('bid', []);
+        $blockData->bid           = Request::getArray('bid', [], 'POST');
         $blockData->oldtitle      = Request::getArray('oldtitle', [], 'POST');
         $blockData->oldside       = Request::getArray('oldside', [], 'POST');
         $blockData->oldweight     = Request::getArray('oldweight', [], 'POST');
         $blockData->oldvisible    = Request::getArray('oldvisible', [], 'POST');
         $blockData->oldgroups     = Request::getArray('oldgroups', [], 'POST');
-        $blockData->oldbcachetime = Request::getArray('oldcachetime', [], 'POST');
+        $blockData->oldbcachetime = Request::getArray('oldbcachetime', [], 'POST');
         $blockData->oldbmodule    = Request::getArray('oldbmodule', [], 'POST');
         $blockData->title         = Request::getArray('title', [], 'POST');
         $blockData->weight        = Request::getArray('weight', [], 'POST');
