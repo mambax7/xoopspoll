@@ -436,13 +436,10 @@ switch ($op) {
 
         $reset = Request::getInt('reset', Constants::DO_NOT_RESET_RESULTS, 'POST');
         if (Constants::RESET_RESULTS === $reset) {
-            // reset all logs
-            $logHandler = $helper->getHandler('Log');
-            $logHandler->deleteByPollId($pollId);
-            unset($logHandler);
-            $optionHandler = $helper->getHandler('Option');
-            $criteria      = new \Criteria('poll_id', $pollId, '=');
-            $optionHandler->updateAll('option_count', 0, $criteria);
+            // clear the votes under the ballot lock, so a vote arriving now is either removed or fully counted
+            if (!$helper->getHandler('Log')->resetPoll($pollObj)) {
+                redirect_header($_SERVER['SCRIPT_NAME'], Constants::REDIRECT_DELAY_MEDIUM, _AM_XOOPSPOLL_ERROR_DBUPDATE);
+            }
         }
         if (!$pollHandler->updateCount($pollObj)) {
             echo $pollObj->getHtmlErrors();

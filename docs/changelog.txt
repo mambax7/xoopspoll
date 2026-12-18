@@ -8,6 +8,7 @@
 - Use integer lists when filtering forum polls and updating the poll list.
 - Choose Harbor Photo Club in English or Arabic or the Classic English sample through ModuleTools. Club dates follow the import date.
 - Validate every choice before voting, serialize ballots per poll and recount from the vote log. Undo incomplete ballots on a database error.
+- Clear votes under the same per-poll lock when a poll is restarted with a reset.
 - Require XOOPS 2.7.5 or later and stop installation on older versions before any database changes.
 
 <h2>2.1.0 RC1 [2026-12-14]</h2>

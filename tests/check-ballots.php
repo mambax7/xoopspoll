@@ -99,7 +99,7 @@ namespace {
         }
     }
 
-    function checkBallots(mysqli $conn, string $root): void
+    function checkBallots(mysqli $conn, string $root, ?mysqli $other = null): void
     {
         define('XOOPS_ROOT_PATH', $root);
         global $xoopsDB, $xoopsUser;
@@ -153,6 +153,15 @@ namespace {
         $check($counts() === [2, 2, 2, 1] && $polls->get(1)->getVar('question') === 'edited', 'recount preserves concurrent edit');
         $check(!$poll->vote(1, '192.0.2.1', time()) && $counts() === [2, 2, 2, 1], 'second submission');
         $check($poll->vote(1, '192.0.2.2', time()) && $counts() === [3, 3, 3, 2], 'different voter');
+        $logs = Helper::$handlers['Log'];
+        if ($other) {
+            // A second connection holds the ballot lock, as a vote in progress would.
+            $other->query("SELECT GET_LOCK(SHA2(CONCAT(DATABASE(), ':xoopspoll_log:1'), 256), 0)");
+            $check(!$logs->resetPoll($poll) && $counts() === [3, 3, 3, 2], 'reset waits for a ballot in progress');
+            $other->query("SELECT RELEASE_LOCK(SHA2(CONCAT(DATABASE(), ':xoopspoll_log:1'), 256))");
+        }
+        $check($logs->resetPoll($poll) && $counts() === [0, 0, 0, 0], 'reset clears votes and totals');
+        $check($poll->vote(1, '192.0.2.1', time()) && $counts() === [1, 1, 1, 1], 'vote after reset');
         if ($failed) {
             throw new RuntimeException(implode(', ', $failed));
         }

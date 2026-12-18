@@ -224,6 +224,40 @@ class LogHandler extends \XoopsPersistableObjectHandler
         }
     }
 
+    /** Clear a poll's votes under the ballot lock, so a ballot arriving during the reset is either removed or fully counted. */
+    public function resetPoll(Poll $poll): bool
+    {
+        $pid = (int) $poll->getVar('poll_id');
+        $conn = $this->db->conn;
+        $table = $this->db->prefix('xoopspoll_log');
+        $lock = [":$table:$pid"];
+        $locked = false;
+        try {
+            $result = $conn->execute_query('SELECT GET_LOCK(SHA2(CONCAT(DATABASE(), ?), 256), 5)', $lock);
+            $locked = $result && (int) $result->fetch_row()[0] === 1;
+            if (!$locked) {
+                return false;
+            }
+            $options = $this->db->prefix('xoopspoll_option');
+
+            return $conn->execute_query("DELETE FROM $table WHERE poll_id = ?", [$pid])
+                && $conn->execute_query("UPDATE $options SET option_count = 0 WHERE poll_id = ?", [$pid])
+                && Helper::getInstance()->getHandler('Poll')->updateCount($poll);
+        } catch (\Throwable $failure) {
+            error_log("XoopsPoll: reset failed for poll $pid (" . get_class($failure) . ').');
+
+            return false;
+        } finally {
+            if ($locked) {
+                try {
+                    $conn->execute_query('SELECT RELEASE_LOCK(SHA2(CONCAT(DATABASE(), ?), 256))', $lock);
+                } catch (\mysqli_sql_exception) {
+                    error_log("XoopsPoll: cannot release vote lock for poll $pid.");
+                }
+            }
+        }
+    }
+
     /**
      * hasVoted indicates if user (logged in or not) has voted in a poll
      * @param int|null    $pid of the poll the check
