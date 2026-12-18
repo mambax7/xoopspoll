@@ -14,22 +14,17 @@
         configured to allow single or multiple choices and visitors can view the
         'results' to date.</p></div>
 
-    <h4 class="odd">INSTALL/UNINSTALL</h4>
+    <h4 class="odd">INSTALLATION</h4>
+    <p class="even">Requires PHP 8.2 or later and XOOPS 2.5.11 or later. See <code>docs/readme.txt</code> for update instructions.</p>
     <div style="margin-top: 1em; margin-bottom: 1em;">
         <p>No special measures are necessary, follow the standard installation process -
             extract the xoopspoll folder into the ../modules directory. Install the
             module through Admin -> System Module -> Modules.<br><br>
             Detailed instructions on installing modules are available in the
             <a href="https://xoops.gitbook.io/xoops-operations-guide/" target="_blank">XOOPS Operations Manual</a></p>
-        <p>Additional integration with both the Marquee module and the SmartClone
-            XOOPS modules are included in the extras folder. Copy these plugins to the
-            corresponding folder in those modules to enable support for the XOOPS poll
-            module. Additionally a patch has been created for the forum module (newbb)
-            to support this version of XOOPS poll. Replace the existing forum module
-            files with the files found in the ./extras/newbb folder.</p>
-        <p>It is recommended that you delete the ./xoopspoll/extras and
-            ./xoopspoll/test folders from your web server, they are not required for
-            normal operation.</p></div>
+        <p>NewBB 5.1.0 supports XoopsPoll directly. Activate XoopsPoll and select it
+            in NewBB preferences. Do not replace NewBB files with patches for older versions.</p>
+    </div>
 
     <h4 class="odd">OPERATING INSTRUCTIONS</h4>
     <div style="margin-top: 1em; margin-bottom: 1em;">
@@ -90,30 +85,11 @@
         </ul>
         </p>
     </div>
-    <h4 class="odd">TUTORIAL</h4>
-
+    <h4 class="odd">DOCUMENTATION AND SUPPORT</h4>
     <p class="even">
-        Tutorial has been started, but we might need your help! Please check out the status of the tutorial <a href="https://xoops.gitbook.io/xoopspoll-tutorial/" target="_blank">here </a>.
-        <br><br>To contribute to this Tutorial, <a href="https://github.com/XoopsDocs/xoopspoll-tutorial/" target="_blank">please fork it on GitHub</a>.
-        <br> This document describes our <a href="https://xoops.gitbook.io/xoops-documentation-process/details/" target="_blank">Documentation Process</a> and it will help you to understand how to contribute.
-        <br><br>
-        There are more XOOPS Tutorials, so check them out in our <a href="https://www.gitbook.com/@xoops/" target="_blank">XOOPS Tutorial Repository on GitBook</a>.
-    </p>
-
-
-    <h4 class="odd">TRANSLATIONS</h4>
-    <p class="even">Translations are on <a href="https://www.transifex.com/xoops/" target="_blank">Transifex</a> and in our <a href="https://github.com/XoopsLanguages/" target="_blank">XOOPS Languages Repository on GitHub</a>.</p>
-
-    <h4 class="odd">SUPPORT</h4>
-    <p class="even">If you have questions about this module and need help, you can visit our <a href="https://xoops.org/modules/newbb/viewforum.php?forum=28/" target="_blank">Support Forums on XOOPS Website</a></p>
-
-    <h4 class="odd">DEVELOPMENT</h4>
-    <p class="even">This module is Open Source and we would love your help in making it better! You can fork this module on <a href="https://github.com/XoopsModulesArchive/xoopspoll" target="_blank">GitHub</a><br><br>
-        But there is more happening on GitHub:<br><br>
-        - <a href="https://github.com/xoops" target="_blank">XOOPS Core</a> <br>
-        - <a href="https://github.com/XoopsModules25x" target="_blank">XOOPS Modules</a><br>
-        - <a href="https://github.com/XoopsThemes" target="_blank">XOOPS Themes</a><br><br>
-        Go check it out, and <strong>GET INVOLVED</strong>
-
+        <a href="https://github.com/XoopsDocs/xoopspoll-tutorial">XoopsPoll tutorial</a> |
+        <a href="https://github.com/XoopsLanguages">Translations</a> |
+        <a href="https://xoops.org/modules/newbb/viewforum.php?forum=28">XOOPS support forum</a> |
+        <a href="https://github.com/mambax7/xoopspoll/issues">Report a problem</a>
     </p>
 </div>

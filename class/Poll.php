@@ -138,7 +138,7 @@ class Poll extends \XoopsObject
     }
 
     /**
-     * @param int $optionId
+     * @param int|int[] $optionId
      * @param string $ip ip address of voter
      * @param int $time
      * @return bool   true vote entered, false voting failed
@@ -148,7 +148,7 @@ class Poll extends \XoopsObject
      * @uses     LogHandler
      * @internal param int $uid
      */
-    public function vote(int $optionId, string $ip, int $time): bool
+    public function vote(int|array $optionId, string $ip, int $time): bool
     {
         if (!empty($optionId) && $this->isAllowedToVote()) {
             $voteTime      = empty($time) ? \time() : $time;
@@ -331,7 +331,7 @@ class Poll extends \XoopsObject
         $pollForm->addElement($multiLimit);
 
         $optionHandler = Helper::getInstance()->getHandler('Option');
-        $optionTray    = $optionHandler->renderOptionFormTray($this->getVar('poll_id') ?? 0);
+        $optionTray    = $optionHandler->renderOptionFormTray((int)$this->getVar('poll_id'));
         $pollForm->addElement($optionTray);
 
         /* add preferences to the form */

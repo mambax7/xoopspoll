@@ -1,0 +1,187 @@
+<h1>XoopsPoll changelog</h1>
+
+<h2>2.1.0 RC1 [2026-12-14]</h2>
+
+XOOPS 2.5.11+, PHP 8.2+
+
+- Require confirmation on the poll page when a vote arrives without a valid form token. Count the vote once after confirmation.
+- Correct single and multiple choice forms, anonymous voting and removal of votes and options.
+- Use the administrator’s time zone when editing poll times.
+- Set the minimum PHP version to 8.2.
+- Document direct integration with NewBB 5.1.0 and remove obsolete NewBB replacement files from the release archive.
+- Add a private reporting link for XoopsPoll through GitHub Security Advisories.
+
+<h5>2.1.0 Beta 4  [NOT RELEASED]</h5>  Dev: XOOPS 2.8.0, PHP 8.5.12
+<hr>
+
+- a vote is counted only when it carries the token of the poll form; a vote sent without one (from a cached block, from a page whose token has expired, or from another site) opens the poll page with the choice selected, and is counted once it is confirmed there (mamba)
+- the poll page no longer fails for a visitor who is not logged in when the poll allows anonymous voting (mamba)
+- deleting the votes or options of a poll no longer fails when rows were removed (mamba)
+- test/vote_token_check.php: command-line check for the vote token (mamba)
+
+
+<h5>2.1.0 Beta 3  [2025-03-24]</h5>  Dev: XOOPS 2.5.12, PHP 8.4.5
+<hr>
+
+- small fixes
+- Smarty 4 and PHP 8.4 adjustments (mamba)
+-
+
+
+<h5>2.1.0 Beta 2  [2023-04-20]</h5>  Dev: XOOPS 2.5.11, PHP 8.2.4
+<hr>
+
+- small fixes
+
+<h5>2.1.0 Beta 1  [2023-04-18]</h5>  Dev: XOOPS 2.5.11, PHP 8.2.4
+<hr>
+
+- namespaces, autoloading (mamba)
+- fixed bugs with namespaces in newbb 5.0 (axelf/goffy)
+- cosmetics (mamba)
+- PHP8 template defaults (mamba)
+- add blocksadmin.php language file (mamba)
+- add local deleteBlock() & isDeleteOk() (mamba)
+- PHP 8.2 and Smarty 3 updates (mamba)
+
+
+<h5>1.40 RC3         [2016-09-18]</h5>
+<hr>
+
+- code cosmetics (mamba)
+- removed @version (mamba)
+- addNavigation(basename(__FILE__))  (mamba)
+- dirname(__FILE__) to __DIR__ (mamba)
+- XOOPS 2.5.8, PHP 7 (mamba)
+- replaced < b /> with < b > (mamba)
+- Unnecessary double quotes (mamba)
+- reference mismatch (mamba)
+- Hardening to type safe (mamba)
+- update Help (mamba)
+- Fix multiple select and reference issues (Geekwright)
+- Add 'value' to template options (slider84/Geekwright)
+
+
+<h5>1.40 RC1            [NOT RELEASED]</h5>
+<hr>
+
+- reversed adding "mod_" to tables names (mamba)
+- replaced XoopspollRequest with XoopsRequest (mamba)
+- fix bug #6: wrong check on $_POST variable (slider84/mamba)
+- fix bug #4: missing routine for table update (slider84/mamba)
+- updated intval() with (int) (mamba)
+- updated strval() with (string) (mamba)
+- code cleaning (mamba)
+- updated URL link to XOOPS (mamba)
+- fix error if no poll options in NewBB (cesagonchu/mamba)
+
+
+<h5>1.40 BETA 2          [2014-04-23]</h5>
+<hr>
+
++ moved /css and /images to /assets (mamba)
++ renamed template extensions from .html to .tpl (mamba)
+
+
+<h5>1.40 BETA (ZySpec)    [2013-05-27]</h5>
+<hr>
+
++ added ability to change poll results visibility
+++ results always visible
+++ only see results after voted
+++ only see results after poll ends
+++ never show users the results
++ added ability to import polls from umfrage module
++ added ability to set poll start date to schedule future poll
++ added block to display a specific poll
++ added XOOPS search for question and answer fields
++ added support for SmartClone module (see extras folder)
++ added module preference (config) to show/hide vote/voter count
++ added ability for admin to clone a poll
++ added summary of results on admin log display
++ added ability for admin to PM voter in poll administration
++ added black option color graphic (./assets/images/optioncolorbars/black.gif)
++ added handler to poll, option and log objects/classes
++ added 'min_db' to moduleconfig array
++ added updated plugin for XOOPS marquee module in extras folder
++ added ability to mail notification to poll voter (XoopsUsers only)
++ added ability to set maximum number of options for multi-select poll
++ added use of XoopsEditors to enable HTML in poll descriptions (selected via XOOPS Preferences)
++ added ability to hide polls created with forum (newbb) from frontside of polls module
++ added obscured graphic to hide votes/voters polls that don't have visible results
++ added Userlog plugin for poll_id from pollresults.php and index.php
++ fixed sorting bug when displaying log in admin
++ fixed bug where users could vote on expired polls
++ fixed bug where 'anonymous' table column wasn't created on module update
++ changed loading method for poll & option classes
++ changed admin form display to use methods in classes
++ changed admin to use XoopsPageNav instead of custom code
++ changed poll admin to allow adding more than 10 options
++ changed defines to use more standard naming nomenclature
++ changed date selection in admin to use jquery calendar
++ changed determination of when to send result email (use XOOPS preload)
++ changed minimum system requirements to XOOPS 2.5.5, PHP 5.3
++ changed name of ./admin/xoopspoll.php to ./admin/main.php
++ changed poll description from varchar to tinytext to allow longer descriptions
++ changed description to contain html
++ changed some database keys to improve indexing performance
++ improved integration with newbb (forum) module
++ improved HTML rendering
++ general code cleanup
+
+<h5>1.33 (Mamba)        [2011-12-12]</h5>
+<hr>
+
++ removed all icons files and point them to /Frameworks/moduleclasses
++ updated to the latest ModuleAdmin Class
+
+
+<h5>1.32 (Mamba) [2011-04-17] (Internal version)</h5>
+<hr>
+
++ converted table views to use standard views
++ added Dashboard
++ changed GUI to standard XOOPS Module GUI
++ included ModuleAdmin class from Mage
+
+
+<h5>1.31 (Mazarin)</h5>
+<hr>
+
+Further update of the original XoopsPoll module.
+
+Added features:
++ Log of votes fore each poll available in admin section
++ No. of comments incl. link to them available in block (if comments enabled)
++ No. of total votes available in block
++ Poll description on the voting and results pages
++ Redirect back to original page after vote if voting from block, otherwise redirect to results page
+
+Changes/bugfixes:
++ Removal of links to vote on index and results pages if a user has already voted
+
+Install:
+If upgrading from 1.3, just copy over original files and update module.
+If upgrading from version 1.2 or earlier, please uninstall original version of Xoopspoll and make a fresh install.
+
+<h5>1.30 (Mazarin)</h5>
+<hr>
+
+Small update of the original XoopsPoll module.
+
+Added features:
++ Possibility to choose whether to allow anonymous voting (by poll)
++ Block display of results after expiration or if user has already voted
++ Block display of end time of poll
+
+Changes/bugfixes:
+- Logic for checking if user has already voted updated/changed
+
+Install:
+Due to database changes, please uninstall your old version of XoopsPoll before installing this one (i.e. no update)
+
+
+<h5>1.0 (Onokazu)</h5>
+<hr>
+
+- Original Release
