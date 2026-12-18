@@ -72,19 +72,18 @@ class OptionHandler extends \XoopsPersistableObjectHandler
      */
     public function updateCount(mixed $optionObj): mixed
     {
-        $status = false;
-        static $logHandler;
-        if ($optionObj instanceof Option) {
-            $option_id = $optionObj->getVar('option_id');
-            if (!isset($logHandler)) {
-                $logHandler = $this->helper->getHandler('Log');
-            }
-            $votes = $logHandler->getTotalVotesByOptionId($option_id);
-            $optionObj->setVar('option_count', $votes);
-            $status = $this->insert($optionObj);
+        if (!$optionObj instanceof Option) {
+            return false;
         }
-
-        return $status;
+        $id = (int) $optionObj->getVar('option_id');
+        $options = $this->db->prefix('xoopspoll_option');
+        $logs = $this->db->prefix('xoopspoll_log');
+        $ok = $this->db->conn->execute_query(
+            "UPDATE $options SET option_count = (SELECT COUNT(*) FROM $logs WHERE poll_id = ? AND option_id = ?)
+                WHERE poll_id = ? AND option_id = ?",
+            [$optionObj->getVar('poll_id'), $id, $optionObj->getVar('poll_id'), $id]
+        );
+        return $ok ? $id : false;
     }
 
     /**

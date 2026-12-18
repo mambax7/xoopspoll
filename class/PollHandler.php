@@ -49,19 +49,18 @@ class PollHandler extends \XoopsPersistableObjectHandler
      */
     public function updateCount(\XoopsObject $pollObj)
     {
-        $success = false;
-        if ($pollObj instanceof Poll) {
-            $pollId = $pollObj->getVar('poll_id');
-            /** @var LogHandler $logHandler */
-            $logHandler = $this->helper->getHandler('Log');
-            $votes      = $logHandler->getTotalVotesByPollId($pollId);
-            $voters     = $logHandler->getTotalVotersByPollId($pollId);
-            $pollObj->setVar('votes', $votes);
-            $pollObj->setVar('voters', $voters);
-            $success = $this->insert($pollObj);
+        if (!$pollObj instanceof Poll) {
+            return false;
         }
-
-        return $success;
+        $id = (int) $pollObj->getVar('poll_id');
+        $polls = $this->db->prefix('xoopspoll_desc');
+        $logs = $this->db->prefix('xoopspoll_log');
+        $ok = $this->db->conn->execute_query(
+            "UPDATE $polls SET votes = (SELECT COUNT(*) FROM $logs WHERE poll_id = ?),
+                voters = (SELECT COUNT(DISTINCT ip) FROM $logs WHERE poll_id = ?) WHERE poll_id = ?",
+            [$id, $id, $id]
+        );
+        return $ok ? $id : false;
     }
 
     /**
