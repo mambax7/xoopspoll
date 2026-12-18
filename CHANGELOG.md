@@ -1,6 +1,6 @@
 <h1>XoopsPoll changelog</h1>
 
-<h2>2.1.0 RC2 [Unreleased]</h2>
+<h2>2.1.0 RC2 [2026-12-18]</h2>
 
 - Recognize dotted module versions and already updated tables when refreshing XoopsPoll.
 - Follow the direction of each question, description and option in poll pages, results and blocks.
