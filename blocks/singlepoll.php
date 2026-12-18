@@ -90,8 +90,7 @@ function xoopspollBlockSinglepollShow($options): array
                         $tcriteria[] = $t['poll_id'];
                     }
                     if (!empty($tcriteria)) {
-                        $tstring  = '(' . implode(',', $tcriteria) . ')';
-                        $criteria = new \Criteria('poll_id', $tstring, 'NOT IN');
+                        $criteria = new \Criteria('poll_id', array_map('intval', $tcriteria), 'NOT IN');
                     }
                 }
                 unset($topicHandler, $tFields, $tArray);
@@ -99,13 +98,11 @@ function xoopspollBlockSinglepollShow($options): array
             unset($newbbModule);
         }
 
-        if ($pollHandler->getCount($criteria) > 0) {
-            $pollIdArray = $pollHandler->getIds();
-            $thisId      = array_shift($pollIdArray);
-            $pollObj     = $pollHandler->get($thisId);
-        } else {
+        $pollIdArray = $pollHandler->getIds($criteria);
+        if (!$pollIdArray) {
             return $block;
         }
+        $pollObj = $pollHandler->get(array_shift($pollIdArray));
     } else {
         $pollObj = $pollHandler->get((int)$options[1]);
     }
@@ -242,7 +239,7 @@ function xoopspollBlockSinglepollEdit(mixed $options): string
             . _YES
             . "</label>\n"
             . "<input type='radio' name='options[0]' value='1'{$chk0yes} id='yes'>\n"
-            . "<label class='middle' style='margin-left: 2em;' for='no'>&nbsp;&nbsp;&nbsp;"
+            . "<label class='middle' style='margin-inline-start: 2em;' for='no'>&nbsp;&nbsp;&nbsp;"
             . _NO
             . "</label>\n"
             . "<input type='radio' name='options[0]' value='0'{$chk0no} id='no'>\n"
@@ -285,8 +282,7 @@ function xoopspollBlockSinglepollEdit(mixed $options): string
                     $tcriteria[] = $t['poll_id'];
                 }
                 if (!empty($tcriteria)) {
-                    $tstring = '(' . implode(',', $tcriteria) . ')';
-                    $criteria->add(new \Criteria('poll_id', $tstring, 'NOT IN'));
+                    $criteria->add(new \Criteria('poll_id', array_map('intval', $tcriteria), 'NOT IN'));
                 }
             }
             unset($topicHandler, $tFields, $tArray);
@@ -297,15 +293,15 @@ function xoopspollBlockSinglepollEdit(mixed $options): string
     $allPollsArray = $pollHandler->getAll($criteria, $pollFields, false);
 
     // next get a list of all available polls for select box
-    $form .= '<tr><td>' . _MB_XOOPSPOLL_POLLS . ":</td><td style='text-align: left; margin-left: 1em;'>\n";
+    $form .= '<tr><td>' . _MB_XOOPSPOLL_POLLS . ":</td><td style='text-align: start; margin-inline-start: 1em;'>\n";
     if (empty($allPollsArray)) {
         $form .= "<span class='errorMsg'>" . _MB_XOOPSPOLL_NONE_ACTIVE . '</span>';
     } else {
-        $form .= "<select name='options[1]'>\n";
+        $form .= "<select dir='auto' name='options[1]'>\n";
         foreach ($allPollsArray as $thisPoll) {
             $selected       = ($thisPoll['poll_id'] === $options[1]) ? ' selected' : '';
             $taggedQuestion = ($thisPoll['end_time'] < time()) ? $thisPoll['question'] . '**' : $thisPoll['question'];
-            $form           .= "  <option value='" . $thisPoll['poll_id'] . "'{$selected}>" . $taggedQuestion . "</option>\n";
+            $form           .= "  <option dir='auto' value='" . $thisPoll['poll_id'] . "'{$selected}>" . $taggedQuestion . "</option>\n";
         }
         $form .= "</select>\n" . '&nbsp;** - ' . _MB_XOOPSPOLL_EXPIRED_INDICATOR . "\n";
     }
@@ -324,7 +320,7 @@ function xoopspollBlockSinglepollEdit(mixed $options): string
              . _YES
              . "</label>\n"
              . "<input type='radio' name='options[2]' value='1'{$chk2yes} id='yesr'>\n"
-             . "<label class='middle' style='margin-left: 2em;' for='nor'>&nbsp;&nbsp;&nbsp;"
+             . "<label class='middle' style='margin-inline-start: 2em;' for='nor'>&nbsp;&nbsp;&nbsp;"
              . _NO
              . "</label>\n"
              . "<input type='radio' name='options[2]' value='0'{$chk2no} id='nor'>\n"
@@ -347,7 +343,7 @@ function xoopspollBlockSinglepollEdit(mixed $options): string
              . "<input type='radio' name='options[3]' value='"
              . Constants::POLL_OPTIONS_LIST
              . "'{$chk3list} id='list'>\n"
-             . "<label class='middle' style='margin-left: 2em;' for='select'>&nbsp;&nbsp;&nbsp;"
+             . "<label class='middle' style='margin-inline-start: 2em;' for='select'>&nbsp;&nbsp;&nbsp;"
              . _MB_XOOPSPOLL_SELECT
              . "</label>\n"
              . "<input type='radio' name='options[3]' value='"

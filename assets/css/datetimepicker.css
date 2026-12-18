@@ -4,7 +4,7 @@
 }
 
 .ui-timepicker-div dl {
-    text-align: left;
+    text-align: start;
 }
 
 .ui-timepicker-div dl dt {
@@ -13,7 +13,8 @@
 }
 
 .ui-timepicker-div dl dd {
-    margin: 0 10px 10px 65px;
+    margin-block: 0 10px;
+    margin-inline: 65px 10px;
 }
 
 .ui-timepicker-div td {
@@ -29,12 +30,4 @@
 
 .ui-timepicker-rtl {
     direction: rtl;
-}
-
-.ui-timepicker-rtl dl {
-    text-align: right;
-}
-
-.ui-timepicker-rtl dl dd {
-    margin: 0 65px 10px 10px;
 }

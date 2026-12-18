@@ -151,6 +151,113 @@ class LogHandler extends \XoopsPersistableObjectHandler
         return $votes;
     }
 
+    /** Serialize the second voter check and the entire ballot, including MyISAM cleanup. */
+    public function recordBallot(Poll $poll, array $ids, int $uid, string $ip, int $time): bool
+    {
+        $pid = (int) $poll->getVar('poll_id');
+        $conn = $this->db->conn;
+        $table = $this->db->prefix('xoopspoll_log');
+        $key = "SELECT GET_LOCK(SHA2(CONCAT(DATABASE(), ?), 256), 5)";
+        $lock = [":$table:$pid"];
+        $locked = false;
+        $inserted = [];
+        try {
+            $result = $conn->execute_query($key, $lock);
+            $locked = $result && (int) $result->fetch_row()[0] === 1;
+            if (!$locked || $this->hasVoted($pid, $ip, $uid)) {
+                return false;
+            }
+            $handler = Helper::getInstance()->getHandler('Option');
+            $criteria = new \CriteriaCompo(new \Criteria('poll_id', $pid));
+            $criteria->add(new \Criteria('option_id', $ids, 'IN'));
+            $options = $handler->getAll($criteria);
+            if (count($options) !== count($ids)) {
+                return false;
+            }
+            foreach ($options as $option) {
+                if (!$conn->execute_query(
+                    "INSERT INTO $table (poll_id, option_id, ip, user_id, time) VALUES (?, ?, ?, ?, ?)",
+                    [$pid, $option->getVar('option_id'), $ip, $uid, $time]
+                )) {
+                    throw new \RuntimeException('Cannot save ballot.');
+                }
+                $inserted[] = (int) $conn->insert_id;
+            }
+            foreach ($options as $option) {
+                if (!$handler->updateCount($option)) {
+                    throw new \RuntimeException('Cannot count option.');
+                }
+            }
+            if (!Helper::getInstance()->getHandler('Poll')->updateCount($poll)) {
+                throw new \RuntimeException('Cannot count ballot.');
+            }
+            return true;
+        } catch (\Throwable $failure) {
+            error_log("XoopsPoll: ballot failed for poll $pid (" . get_class($failure) . ').');
+            // The shipped tables are MyISAM. Remove only IDs allocated to this attempt.
+            if ($inserted) {
+                try {
+                    if (!$conn->query("DELETE FROM $table WHERE log_id IN (" . implode(',', $inserted) . ')')
+                        || $conn->affected_rows !== count($inserted)) {
+                        throw new \RuntimeException('Incomplete cleanup.');
+                    }
+                    if (count($inserted) === count($ids)) {
+                        foreach ($options as $option) {
+                            if (!$handler->updateCount($option)) {
+                                throw new \RuntimeException('Cannot restore counts.');
+                            }
+                        }
+                    }
+                } catch (\Throwable) {
+                    error_log("XoopsPoll: verify ballot cleanup for poll $pid.");
+                }
+            }
+            return false;
+        } finally {
+            if ($locked) {
+                try {
+                    $conn->execute_query('SELECT RELEASE_LOCK(SHA2(CONCAT(DATABASE(), ?), 256))', $lock);
+                } catch (\mysqli_sql_exception) {
+                    error_log("XoopsPoll: cannot release vote lock for poll $pid.");
+                }
+            }
+        }
+    }
+
+    /** Clear a poll's votes under the ballot lock, so a ballot arriving during the reset is either removed or fully counted. */
+    public function resetPoll(Poll $poll): bool
+    {
+        $pid = (int) $poll->getVar('poll_id');
+        $conn = $this->db->conn;
+        $table = $this->db->prefix('xoopspoll_log');
+        $lock = [":$table:$pid"];
+        $locked = false;
+        try {
+            $result = $conn->execute_query('SELECT GET_LOCK(SHA2(CONCAT(DATABASE(), ?), 256), 5)', $lock);
+            $locked = $result && (int) $result->fetch_row()[0] === 1;
+            if (!$locked) {
+                return false;
+            }
+            $options = $this->db->prefix('xoopspoll_option');
+
+            return $conn->execute_query("DELETE FROM $table WHERE poll_id = ?", [$pid])
+                && $conn->execute_query("UPDATE $options SET option_count = 0 WHERE poll_id = ?", [$pid])
+                && Helper::getInstance()->getHandler('Poll')->updateCount($poll);
+        } catch (\Throwable $failure) {
+            error_log("XoopsPoll: reset failed for poll $pid (" . get_class($failure) . ').');
+
+            return false;
+        } finally {
+            if ($locked) {
+                try {
+                    $conn->execute_query('SELECT RELEASE_LOCK(SHA2(CONCAT(DATABASE(), ?), 256))', $lock);
+                } catch (\mysqli_sql_exception) {
+                    error_log("XoopsPoll: cannot release vote lock for poll $pid.");
+                }
+            }
+        }
+    }
+
     /**
      * hasVoted indicates if user (logged in or not) has voted in a poll
      * @param int|null    $pid of the poll the check

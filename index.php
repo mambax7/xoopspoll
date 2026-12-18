@@ -108,8 +108,7 @@ if (empty($pollId)) {
                     $tcriteria[] = $t['poll_id'];
                 }
                 if (!empty($tcriteria)) {
-                    $tstring = '(' . implode(',', $tcriteria) . ')';
-                    $criteria->add(new \Criteria('poll_id', $tstring, 'NOT IN'));
+                    $criteria->add(new \Criteria('poll_id', array_map('intval', $tcriteria), 'NOT IN'));
                 }
             }
             unset($topicHandler, $tFields, $tArray);
@@ -164,19 +163,12 @@ if (empty($pollId)) {
     }
     unset($pollObjs);
     require $GLOBALS['xoops']->path('footer.php');
-} elseif (!empty($_POST['option_id']) && $GLOBALS['xoopsSecurity']->check()) {
+} elseif (!empty($_POST['option_id']) && Helper::verifiedPost()) {
     /* user just tried to vote; a vote without a valid token is not counted and
        falls through to the poll form below, which asks to confirm the choice */
-    //    $option_id   = Request::getInt('option_id', 0, 'POST');
-    $mail_author = false;
     $pollObj     = $pollHandler->get($pollId);
     if ($pollObj instanceof Poll) {
-        if ($pollObj->getVar('multiple')) {
-            $optionId = Request::getArray('option_id', [], 'POST');
-            $optionId = array_map('\intval', $optionId); // make sure values are integers
-        } else {
-            $optionId = Request::getInt('option_id', 0, 'POST');
-        }
+        $optionId = Request::getVar('option_id', [], 'POST', 'array', Request::MASK_ALLOW_RAW | Request::MASK_NO_TRIM);
         if ($pollObj->hasExpired()) {
             /* poll has expired so just show the results */
             $msg = _MD_XOOPSPOLL_SORRYEXPIRED;
@@ -192,9 +184,8 @@ if (empty($pollId)) {
                     /* user that hasn't voted before in this poll or module preferences allow it */
                     $voteTime = time();
                     if ($pollObj->vote($optionId, xoops_getenv('REMOTE_ADDR'), $voteTime)) {
-                        if (!$pollHandler->updateCount($pollObj)) { // update the count and save in db
-                            echo $pollObj->getHtmlErrors();
-                            exit();
+                        if (!$GLOBALS['xoopsUser'] instanceof \XoopsUser) {
+                            Utility::setVoteCookie($pollId, (string)$voteTime, 0);
                         }
                         $msg = _MD_XOOPSPOLL_THANKSFORVOTE;
                     } else {
@@ -203,10 +194,6 @@ if (empty($pollId)) {
                     }
                 } else {
                     $msg = _MD_XOOPSPOLL_ALREADYVOTED;
-                }
-                /* set anon user vote (and the time they voted) */
-                if (!$GLOBALS['xoopsUser'] instanceof \XoopsUser) {
-                    Utility::setVoteCookie($pollId, (string)$voteTime, 0);
                 }
             } else {
                 $msg = _MD_XOOPSPOLL_CANNOTVOTE;

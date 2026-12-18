@@ -22,7 +22,8 @@
 use Xmf\Module\Admin;
 use Xmf\Request;
 use XoopsModules\Xoopspoll\{
-    Common
+    Common,
+    Helper
 };
 
 require __DIR__ . '/admin_header.php';
@@ -51,8 +52,8 @@ switch ($op) {
         break;
     case 'send':
         // Security Check
-        if (!$GLOBALS['xoopsSecurity']->check()) {
-            redirect_header('index.php', 3, implode(',', $GLOBALS['xoopsSecurity']->getErrors()));
+        if (!Helper::verifiedPost()) {
+            redirect_header('index.php', 3, _NOPERM);
         }
 
         $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('feedback.php'));

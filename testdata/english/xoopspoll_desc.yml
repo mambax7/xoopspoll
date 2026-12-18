@@ -1,34 +1,68 @@
 -
-    poll_id: '1'
-    question: 'What do you think about XOOPS?'
-    description: 'A simple survey about the content management script used on this site.'
-    user_id: '1'
-    start_time: '1742719440'
-    end_time: '1775119440'
-    votes: '1'
-    voters: '1'
-    multiple: '0'
-    multilimit: '0'
-    anonymous: '0'
-    display: '1'
-    visibility: '0'
-    weight: '0'
-    mail_status: '0'
-    mail_voter: '0'
+    poll_id: 1
+    question: "Which morning should the new walk be?"
+    description: "A monthly morning walk for members who work evenings. Pick the morning that suits you; please vote even if you can only come sometimes."
+    user_id: 0
+    start_time: "-5d 09:20"
+    end_time: "-1d 09:20"
+    votes: 14
+    voters: 14
+    multiple: 0
+    multilimit: 0
+    anonymous: 1
+    display: 1
+    visibility: 0
+    weight: 1
+    mail_status: 1
+    mail_voter: 0
 -
-    poll_id: '3'
-    question: 'What do you think about PHP?'
-    description: 'A simple survey about the PHP language used on this site.'
-    user_id: '1'
-    start_time: '1742719440'
-    end_time: '1775119440'
-    votes: '1'
-    voters: '1'
-    multiple: '0'
-    multilimit: '0'
-    anonymous: '0'
-    display: '1'
-    visibility: '0'
-    weight: '0'
-    mail_status: '0'
-    mail_voter: '0'
+    poll_id: 2
+    question: "What size should the exhibition prints be?"
+    description: "One print size for everyone, so the wall in the Waiting Room looks calm."
+    user_id: 0
+    start_time: "-14d 18:30"
+    end_time: "-6d 09:00"
+    votes: 13
+    voters: 13
+    multiple: 0
+    multilimit: 0
+    anonymous: 1
+    display: 1
+    visibility: 0
+    weight: 2
+    mail_status: 1
+    mail_voter: 0
+-
+    poll_id: 3
+    question: "What should we call this year's exhibition?"
+    description: "The five favorite titles from the ideas topic. Short is good, and it has to make sense on a poster."
+    user_id: 0
+    start_time: "-2d 18:00"
+    end_time: "+7d 18:00"
+    votes: 12
+    voters: 12
+    multiple: 0
+    multilimit: 0
+    anonymous: 1
+    display: 1
+    visibility: 0
+    weight: 3
+    mail_status: 1
+    mail_voter: 0
+-
+    poll_id: 4
+    question: "Which theme should come next month?"
+    description: "Four candidates from the rotation. Please vote even if you only post once a month."
+    user_id: 0
+    start_time: "-2d 12:00"
+    end_time: "+5d 12:00"
+    votes: 11
+    voters: 11
+    multiple: 0
+    multilimit: 0
+    anonymous: 1
+    display: 1
+    visibility: 0
+    weight: 4
+    mail_status: 1
+    mail_voter: 0

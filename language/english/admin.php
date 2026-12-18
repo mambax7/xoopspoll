@@ -61,6 +61,7 @@ define('_AM_XOOPSPOLL_OPTION', 'Option');
 define('_AM_XOOPSPOLL_LABEL', 'Label');
 define('_AM_XOOPSPOLL_COUNT', 'Count');
 define('_AM_XOOPSPOLL_CLONE', 'Clone');
+define('_AM_XOOPSPOLL_CONFIRM_CLONE', 'Clone the poll “%s”?');
 define('_AM_XOOPSPOLL_CLONE_SUCCESS', 'Clone of poll created successfully');
 define('_AM_XOOPSPOLL_CLONE_FAIL', 'Unable to clone this poll');
 define('_AM_XOOPSPOLL_START_TIME', 'Start time');

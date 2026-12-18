@@ -14,216 +14,69 @@
  * @author          Michael Beck (aka Mamba)
  */
 
-use Xmf\Database\TableLoad;
 use Xmf\Request;
-use Xmf\Yaml;
-use XoopsModules\Xoopspoll\{
-    Common\Configurator,
-    Helper,
-    Utility
-};
+use Xoops\ModuleTools\Common\TestdataSample;
+use Xoops\ModuleTools\Internal\PackageLanguage;
+use Xoops\ModuleTools\Internal\SampleDataStore;
+use Xoops\ModuleTools\Internal\SampleSetForm;
+use XoopsModules\Xoopspoll\ClubSample;
+use XoopsModules\Xoopspoll\Helper;
 
-/** @var Helper $helper */
-/** @var Utility $utility */
-/** @var Configurator $configurator */
-require \dirname(__DIR__, 3) . '/include/cp_header.php';
-require \dirname(__DIR__) . '/preloads/autoloader.php';
-
-$op = Request::getCmd('op', '');
-
-$moduleDirName      = \basename(\dirname(__DIR__));
-$moduleDirNameUpper = \mb_strtoupper($moduleDirName);
+require dirname(__DIR__, 3) . '/include/cp_header.php';
+require dirname(__DIR__) . '/preloads/autoloader.php';
 
 $helper = Helper::getInstance();
-// Load language files
-$helper->loadLanguage('common');
-
-switch ($op) {
-    case 'load':
-        if (Request::hasVar('ok', 'REQUEST') && 1 === Request::getInt('ok', 0)) {
-            if (!$GLOBALS['xoopsSecurity']->check()) {
-                redirect_header($helper->url('admin/index.php'), 3, implode(',', $GLOBALS['xoopsSecurity']->getErrors()));
-            }
-            loadSampleData();
-        } else {
-            xoops_cp_header();
-            xoops_confirm(['ok' => 1, 'op' => 'load'], 'index.php', constant('CO_' . $moduleDirNameUpper . '_' . 'LOAD_SAMPLEDATA_CONFIRM'), constant('CO_' . $moduleDirNameUpper . '_' . 'CONFIRM'), true);
-            xoops_cp_footer();
-        }
-        break;
-    case 'save':
-        saveSampleData();
-        break;
-    case 'clear':
-        if (Request::hasVar('ok', 'REQUEST') && 1 === Request::getInt('ok', 0)) {
-            if (!$GLOBALS['xoopsSecurity']->check()) {
-                redirect_header($helper->url('admin/index.php'), 3, implode(',', $GLOBALS['xoopsSecurity']->getErrors()));
-            }
-            clearSampleData();
-        } else {
-            xoops_cp_header();
-            xoops_confirm(['ok' => 1, 'op' => 'clear'], 'index.php', constant('CO_' . $moduleDirNameUpper . '_' . 'CLEAR_SAMPLEDATA'), constant('CO_' . $moduleDirNameUpper . '_' . 'CONFIRM'), true);
-            xoops_cp_footer();
-        }
-        break;
+$sample = new TestdataSample($helper);
+$op = Request::getCmd('op', '');
+$module = $helper->getModule();
+$mid = (int) $module->getVar('mid');
+if (empty($GLOBALS['xoopsUserIsAdmin']) || !$GLOBALS['xoopsUser']->isAdmin($mid)) {
+    redirect_header($helper->url('admin/index.php'), 3, _NOPERM);
+    return;
 }
 
-// XMF TableLoad for SAMPLE data
-
-function loadSampleData(): void
-{
-    global $xoopsConfig;
-    $moduleDirName      = \basename(\dirname(__DIR__));
-    $moduleDirNameUpper = \mb_strtoupper($moduleDirName);
-
-    $utility      = new Utility();
-    $configurator = new Configurator();
-
-    $tables = \Xmf\Module\Helper::getHelper($moduleDirName)->getModule()->getInfo('tables');
-
-    $language = 'english/';
-    if (is_dir(__DIR__ . '/' . $xoopsConfig['language'])) {
-        $language = $xoopsConfig['language'] . '/';
+if ($op === 'clear') {
+    if (Request::getMethod() === 'POST' && Request::getInt('ok', 0, 'POST') === 1) {
+        $sample->clearData();
+    } else {
+        xoops_cp_header();
+        xoops_confirm(['op' => 'clear', 'ok' => 1], 'index.php', CO_XOOPSPOLL_CLEAR_SAMPLEDATA_CONFIRM, CO_XOOPSPOLL_CONFIRM);
+        xoops_cp_footer();
     }
-
-    // load module tables
-    foreach ($tables as $table) {
-        $tabledata = Yaml::readWrapped($language . $table . '.yml');
-        TableLoad::truncateTable($table);
-        TableLoad::loadTableFromArray($table, $tabledata);
-    }
-
-    // load permissions
-    $table     = 'group_permission';
-    $tabledata = Yaml::readWrapped($language . $table . '.yml');
-    $mid       = \Xmf\Module\Helper::getHelper($moduleDirName)->getModule()->getVar('mid');
-    loadTableFromArrayWithReplace($table, $tabledata, 'gperm_modid', $mid);
-
-    //  ---  COPY test folder files ---------------
-    if ($configurator->copyTestFolders && \is_array($configurator->copyTestFolders)) {
-        //        $file =  \dirname(__DIR__) . '/testdata/images/';
-        foreach (array_keys($configurator->copyTestFolders) as $i) {
-            $src  = $configurator->copyTestFolders[$i][0];
-            $dest = $configurator->copyTestFolders[$i][1];
-            $utility::rcopy($src, $dest);
-        }
-    }
-    \redirect_header('../admin/index.php', 1, \constant('CO_' . $moduleDirNameUpper . '_' . 'LOAD_SAMPLEDATA_SUCCESS'));
+    return;
+}
+if ($op !== 'datasets') {
+    redirect_header($helper->url('admin/index.php'), 1, '');
+    return;
 }
 
-function saveSampleData(): void
-{
-    global $xoopsConfig;
-    $moduleDirName      = \basename(\dirname(__DIR__));
-    $moduleDirNameUpper = \mb_strtoupper($moduleDirName);
-    $helper             = Helper::getInstance();
-    $tables             = $helper->getModule()->getInfo('tables');
-
-    $languageFolder = __DIR__ . '/' . $xoopsConfig['language'];
-    if (!file_exists($languageFolder . '/')) {
-        Utility::createFolder($languageFolder . '/');
-    }
-    $exportFolder = $languageFolder . '/Exports-' . date('Y-m-d-H-i-s') . '/';
-    Utility::createFolder($exportFolder);
-
-    // save module tables
-    foreach ($tables as $table) {
-        TableLoad::saveTableToYamlFile($table, $exportFolder . $table . '.yml');
-    }
-
-    // save permissions
-    $criteria = new \CriteriaCompo();
-    $criteria->add(new \Criteria('gperm_modid', $helper->getModule()->getVar('mid')));
-    $skipColumns[] = 'gperm_id';
-    TableLoad::saveTableToYamlFile('group_permission', $exportFolder . 'group_permission.yml', $criteria, $skipColumns);
-    unset($criteria);
-
-    \redirect_header('../admin/index.php', 1, \constant('CO_' . $moduleDirNameUpper . '_' . 'SAVE_SAMPLEDATA_SUCCESS'));
-}
-
-function exportSchema(): void
-{
-    $moduleDirName      = \basename(\dirname(__DIR__));
-    $moduleDirNameUpper = \mb_strtoupper($moduleDirName);
-
+// Only shipped club sets use relative dates. ModuleTools restores exports verbatim.
+$id = $_POST['dataset'] ?? '';
+if (Request::getMethod() === 'POST' && ($_POST['task'] ?? '') === 'import'
+    && isset($_POST['confirm']) && in_array($id, ['english', 'arabic'], true)) {
     try {
-        // TODO set exportSchema
-        //        $migrate = new Migrate($moduleDirName);
-        //        $migrate->saveCurrentSchema();
-        //
-        //        redirect_header('../admin/index.php', 1, constant('CO_' . $moduleDirNameUpper . '_' . 'EXPORT_SCHEMA_SUCCESS'));
-    } catch (\Throwable $e) {
-        exit(constant('CO_' . $moduleDirNameUpper . '_' . 'EXPORT_SCHEMA_ERROR'));
-    }
-}
-
-/**
- * loadTableFromArrayWithReplace
- *
- * @param string $table  value which should be used instead of original value of $search
- *
- * @param array  $data   array of rows to insert
- *                       Each element of the outer array represents a single table row.
- *                       Each row is an associative array in 'column' => 'value' format.
- * @param string $search name of column for which the value should be replaced
- * @param        $replace
- * @return int number of rows inserted
- * @throws \Exception
- */
-function loadTableFromArrayWithReplace(string $table, $data, string $search, $replace): int
-{
-    /** @var \XoopsMySQLDatabase $db */
-    $db = \XoopsDatabaseFactory::getDatabaseConnection();
-
-    $prefixedTable = $db->prefix($table);
-    $count         = 0;
-
-    $sql = 'DELETE FROM ' . $prefixedTable . ' WHERE `' . $search . '`=' . $db->quote($replace);
-
-    $result = $db->queryF($sql);
-
-    foreach ($data as $row) {
-        $insertInto  = 'INSERT INTO ' . $prefixedTable . ' (';
-        $valueClause = ' VALUES (';
-        $first       = true;
-        foreach ($row as $column => $value) {
-            if ($first) {
-                $first = false;
-            } else {
-                $insertInto  .= ', ';
-                $valueClause .= ', ';
-            }
-
-            $insertInto .= $column;
-            if ($search === $column) {
-                $valueClause .= $db->quote($replace);
-            } else {
-                $valueClause .= $db->quote($value);
-            }
+        $store = new SampleDataStore($GLOBALS['xoopsDB'], $mid, $module->getInfo('tables'));
+        $result = $store->withModuleLock(static function () use ($store, $module, $id): array {
+            $form = new SampleSetForm('xoopspoll', $GLOBALS['xoopsSecurity']);
+            $catalog = SampleDataStore::catalog(__DIR__);
+            $form->confirm($catalog, $id, 'import', (string) $module->getVar('version'), $_POST);
+            return ClubSample::load($store, __DIR__, $id);
+        });
+        $message = CO_XOOPSPOLL_LOAD_SAMPLEDATA_SUCCESS;
+        if ($result['untransacted']) {
+            $message .= ' ' . sprintf(PackageLanguage::label('', 'SAMPLEDATA_NO_TRANSACTION'), SampleDataStore::engineList($result['untransacted']));
         }
-
-        $sql = $insertInto . ') ' . $valueClause . ')';
-
-        $result = $db->queryF($sql);
-        if (false !== $result) {
-            ++$count;
+        if ($result['unverifiedForeignKeys']) {
+            $message .= ' ' . sprintf(PackageLanguage::label('', 'SAMPLEDATA_FOREIGN_KEYS_UNVERIFIED'), implode(', ', $result['unverifiedForeignKeys']));
         }
+        redirect_header($helper->url('admin/index.php'), 5, htmlspecialchars($message, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'));
+        return;
+    } catch (Throwable $error) {
+        $html = '<p role="alert">' . htmlspecialchars($error->getMessage(), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '</p>';
     }
-
-    return $count;
+} else {
+    $html = $sample->dataSets();
 }
-
-function clearSampleData(): void
-{
-    $moduleDirName      = \basename(\dirname(__DIR__));
-    $moduleDirNameUpper = \mb_strtoupper($moduleDirName);
-    $helper             = Helper::getInstance();
-    // Load language files
-    $helper->loadLanguage('common');
-    $tables = $helper->getModule()->getInfo('tables');
-    // truncate module tables
-    foreach ($tables as $table) {
-        \Xmf\Database\TableLoad::truncateTable($table);
-    }
-    redirect_header($helper->url('admin/index.php'), 1, constant('CO_' . $moduleDirNameUpper . '_' . 'CLEAR_SAMPLEDATA_OK'));
-}
+xoops_cp_header();
+echo $html;
+xoops_cp_footer();

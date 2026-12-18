@@ -101,8 +101,7 @@ function xoopspollBlockMultiShow(array $options): array
                     $tcriteria[] = $t['poll_id'];
                 }
                 if (!empty($tcriteria)) {
-                    $tstring = '(' . implode(',', $tcriteria) . ')';
-                    $criteria->add(new \Criteria('poll_id', $tstring, 'NOT IN'));
+                    $criteria->add(new \Criteria('poll_id', array_map('intval', $tcriteria), 'NOT IN'));
                 }
             }
             unset($topicHandler, $tFields, $tArray);
@@ -235,7 +234,7 @@ function xoopspollBlockMultiEdit(mixed $options): string
             . _YES
             . "</label>\n"
             . "      <input type='radio' name='options[1]' value='1'{$chk0yes} id='yes'>\n"
-            . "      <label class='middle' style='margin-left: 2em;' for='no'>&nbsp;&nbsp;&nbsp;"
+            . "      <label class='middle' style='margin-inline-start: 2em;' for='no'>&nbsp;&nbsp;&nbsp;"
             . _NO
             . "</label>\n"
             . "      <input type='radio' name='options[1]' value='0'{$chk0no} id='no'>\n"
@@ -261,7 +260,7 @@ function xoopspollBlockMultiEdit(mixed $options): string
              . "      <input type='radio' name='options[0]' value='"
              . Constants::POLL_OPTIONS_LIST
              . "'{$chk0list} id='list'>\n"
-             . "      <label class='middle' style='margin-left: 2em;' for='select'>&nbsp;&nbsp;&nbsp;"
+             . "      <label class='middle' style='margin-inline-start: 2em;' for='select'>&nbsp;&nbsp;&nbsp;"
              . _MB_XOOPSPOLL_SELECT
              . "</label>\n"
              . "      <input type='radio' name='options[0]' value='"

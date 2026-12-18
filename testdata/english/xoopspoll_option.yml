@@ -1,48 +1,84 @@
 -
-    option_id: '1'
-    poll_id: '1'
-    option_text: Excellent!
-    option_count: '1'
-    option_color: aqua.gif
+    option_id: 1
+    poll_id: 1
+    option_text: "Saturday morning"
+    option_count: 2
+    option_color: "blue.gif"
 -
-    option_id: '2'
-    poll_id: '1'
-    option_text: Cool
-    option_count: '0'
-    option_color: blue.gif
+    option_id: 2
+    poll_id: 1
+    option_text: "Sunday morning"
+    option_count: 11
+    option_color: "green.gif"
 -
-    option_id: '3'
-    poll_id: '1'
-    option_text: 'Hmm... not bad'
-    option_count: '0'
-    option_color: brown.gif
+    option_id: 3
+    poll_id: 1
+    option_text: "An early weekday morning"
+    option_count: 1
+    option_color: "gold.gif"
 -
-    option_id: '4'
-    poll_id: '1'
-    option_text: 'What is this?'
-    option_count: '0'
-    option_color: darkgreen.gif
+    option_id: 4
+    poll_id: 2
+    option_text: "8x10 on a white mat, in the club's plain frames"
+    option_count: 9
+    option_color: "blue.gif"
 -
-    option_id: '11'
-    poll_id: '3'
-    option_text: 'Hmm... not bad'
-    option_count: '0'
-    option_color: brown.gif
+    option_id: 5
+    poll_id: 2
+    option_text: "11x14 without a mat, clipped to a wire"
+    option_count: 4
+    option_color: "green.gif"
 -
-    option_id: '10'
-    poll_id: '3'
-    option_text: Cool
-    option_count: '0'
-    option_color: blue.gif
+    option_id: 6
+    poll_id: 3
+    option_text: "One Frame, One Question"
+    option_count: 5
+    option_color: "blue.gif"
 -
-    option_id: '9'
-    poll_id: '3'
-    option_text: Excellent!
-    option_count: '1'
-    option_color: aqua.gif
+    option_id: 7
+    poll_id: 3
+    option_text: "Half an Hour Before Sunset"
+    option_count: 3
+    option_color: "green.gif"
 -
-    option_id: '12'
-    poll_id: '3'
-    option_text: 'What is this?'
-    option_count: '0'
-    option_color: darkgreen.gif
+    option_id: 8
+    poll_id: 3
+    option_text: "Mostly Cloudy, with Bright Spells"
+    option_count: 2
+    option_color: "gold.gif"
+-
+    option_id: 9
+    poll_id: 3
+    option_text: "Ferry Steps and Further"
+    option_count: 1
+    option_color: "brown.gif"
+-
+    option_id: 10
+    poll_id: 3
+    option_text: "Eight Years at the Clock"
+    option_count: 1
+    option_color: "aqua.gif"
+-
+    option_id: 11
+    poll_id: 4
+    option_text: "Blue hour"
+    option_count: 3
+    option_color: "blue.gif"
+-
+    option_id: 12
+    poll_id: 4
+    option_text: "Doors and windows"
+    option_count: 4
+    option_color: "green.gif"
+-
+    option_id: 13
+    poll_id: 4
+    option_text: "Small things"
+    option_count: 2
+    option_color: "gold.gif"
+-
+    option_id: 14
+    poll_id: 4
+    option_text: "Shadows"
+    option_count: 2
+    option_color: "brown.gif"

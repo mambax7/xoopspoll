@@ -142,56 +142,29 @@ class Poll extends \XoopsObject
      * @param string $ip ip address of voter
      * @param int $time
      * @return bool   true vote entered, false voting failed
-     * @uses     xoops_getModuleHandler()
-     * @uses     CriteriaCompo()
-     * @uses     PollHandler::getAll()
-     * @uses     LogHandler
-     * @internal param int $uid
      */
     public function vote(int|array $optionId, string $ip, int $time): bool
     {
-        if (!empty($optionId) && $this->isAllowedToVote()) {
-            $voteTime      = empty($time) ? \time() : $time;
-            $uid           = ($GLOBALS['xoopsUser'] instanceof \XoopsUser) ? $GLOBALS['xoopsUser']->uid() : 0;
-            $logHandler    = Helper::getInstance()->getHandler('Log');
-            $optionHandler = Helper::getInstance()->getHandler('Option');
-            $optsIdArray   = (array)$optionId; // type cast to make sure it's an array
-            $optsIdArray   = \array_map('\intval', $optsIdArray); // make sure values are integers
-            /* check to make sure voter hasn't selected too many options */
-            if (!$this->getVar('multiple')
-                || ($this->getVar('multiple')
-                    && ((Constants::MULTIPLE_SELECT_LIMITLESS === $this->getVar('multilimit'))
-                        || (\count($optsIdArray) <= $this->getVar('multilimit'))))) {
-                $criteria = new \CriteriaCompo();
-                $criteria->add(new \Criteria('option_id', '(' . \implode(',', $optsIdArray) . ')', 'IN'));
-                $optionObjs = $optionHandler->getAll($criteria);
-                foreach ($optionObjs as $optionObj) {
-                    //                    if ($this->getVar('poll_id') == $optionObj->getVar('poll_id')) {
-                    $log = $logHandler->create();
-                    //force ip if invalid
-                    $ip      = \filter_var($ip, \FILTER_VALIDATE_IP) ? $ip : '255.255.255.254';
-                    $logVars = [
-                        'poll_id'   => $this->getVar('poll_id'),
-                        'option_id' => (int)$optionObj->getVar('option_id'),
-                        'ip'        => $ip,
-                        'user_id'   => $uid,
-                        'time'      => $voteTime,
-                    ];
-                    $log->setVars($logVars);
-                    if (false !== $logHandler->insert($log)) {
-                        $optionHandler->updateCount($optionObj);
-                    }
-                }
-                // now send voter an email if the poll is set to allow it (if the user is not anon)
-                if (!empty($uid) && Constants::MAIL_POLL_TO_VOTER === $this->getVar('mail_voter')) {
-                    $this->notifyVoter($GLOBALS['xoopsUser']);
-                }
-
-                return true;
+        $ids = (array) $optionId;
+        $limit = $this->getVar('multiple') ? (int) $this->getVar('multilimit') : 1;
+        if (!$ids || ($limit > 0 && count($ids) > $limit) || !$this->isAllowedToVote()) {
+            return false;
+        }
+        foreach ($ids as $id) {
+            if ((!is_int($id) && !is_string($id)) || !ctype_digit((string) $id) || (int) $id < 1) {
+                return false;
             }
         }
-
-        return false;
+        $uid = ($GLOBALS['xoopsUser'] instanceof \XoopsUser) ? $GLOBALS['xoopsUser']->uid() : 0;
+        $ip = filter_var($ip, FILTER_VALIDATE_IP) ? $ip : '255.255.255.254';
+        $logs = Helper::getInstance()->getHandler('Log');
+        if (!$logs->recordBallot($this, array_map('intval', $ids), $uid, $ip, $time ?: time())) {
+            return false;
+        }
+        if ($uid && Constants::MAIL_POLL_TO_VOTER === $this->getVar('mail_voter')) {
+            $this->notifyVoter($GLOBALS['xoopsUser']);
+        }
+        return true;
     }
 
     /**
@@ -245,6 +218,7 @@ class Poll extends \XoopsObject
         $pollForm->addElement($authorLabel);
         $pollForm->addElement(new \XoopsFormText(\_AM_XOOPSPOLL_DISPLAYORDER, 'weight', 6, 5, $this->getVar('weight')));
         $questionText = new \XoopsFormText(\_AM_XOOPSPOLL_POLLQUESTION, 'question', 50, 255, $this->getVar('question', 'E'));
+        $questionText->setExtra('dir="auto"');
         $pollForm->addElement($questionText, true);
         /*
                 $descTarea = new \XoopsFormTextarea(_AM_XOOPSPOLL_POLLDESC, "description", $this->getVar('description', 'E'));

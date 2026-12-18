@@ -44,8 +44,8 @@ $moduleDirNameUpper = \mb_strtoupper($moduleDirName);
 // ------------------- Information ------------------- /
 $modversion = [
     'version'             => '2.1.0',
-    'module_status'       => 'RC1',
-    'release_date'        => '2026/12/14',
+    'module_status'       => 'RC2',
+    'release_date'        => '2026/12/18',
     'name'                => _MI_XOOPSPOLL_NAME,
     'description'         => _MI_XOOPSPOLL_DESC,
     'official'            => 0,     //1 indicates official XOOPS module supported by XOOPS Dev Team, 0 means 3rd party supported
@@ -79,7 +79,7 @@ $modversion = [
     'module_website_name' => 'XOOPS Project',
     // ------------------- Min Requirements -------------------
     'min_php'             => '8.2',
-    'min_xoops'           => '2.5.11',
+    'min_xoops'           => '2.7.5',
     'min_admin'           => '1.2',
     'min_db'              => ['mysql' => '5.5'],
     // ------------------- Admin Menu -------------------
@@ -115,6 +115,7 @@ $modversion = [
     // ------------------- Mysql -----------------------------
     'sqlfile'             => ['mysql' => 'sql/mysql.sql'],
     // ------------------- Tables ----------------------------
+    'testdata_sets'       => true,
     'tables'              => [
         $moduleDirName . '_' . 'option',
         $moduleDirName . '_' . 'desc',

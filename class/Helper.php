@@ -25,6 +25,15 @@ class Helper extends \Xmf\Module\Helper
 {
     public $debug;
 
+    public static function verifiedPost(): bool
+    {
+        if (\Xmf\Request::getMethod() !== 'POST') {
+            return false;
+        }
+        $token = \Xmf\Request::getString('XOOPS_TOKEN_REQUEST', '', 'POST');
+        return $token !== '' && $GLOBALS['xoopsSecurity']->check(true, $token);
+    }
+
     /**
      * @param bool $debug
      */

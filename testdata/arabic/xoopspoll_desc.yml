@@ -1,0 +1,68 @@
+-
+    poll_id: 1
+    question: "أي صباح يناسب الجولة الجديدة؟"
+    description: "جولة صباحية شهرية للأعضاء الذين يعملون في المساء. اختاروا الصباح الذي يناسبكم؛ وصوتوا من فضلكم حتى لو كان حضوركم في بعض المرات فقط."
+    user_id: 0
+    start_time: "-5d 09:20"
+    end_time: "-1d 09:20"
+    votes: 14
+    voters: 14
+    multiple: 0
+    multilimit: 0
+    anonymous: 1
+    display: 1
+    visibility: 0
+    weight: 1
+    mail_status: 1
+    mail_voter: 0
+-
+    poll_id: 2
+    question: "ما مقاس مطبوعات المعرض؟"
+    description: "مقاس طباعة واحد للجميع، حتى يبدو جدار قاعة الانتظار هادئا."
+    user_id: 0
+    start_time: "-14d 18:30"
+    end_time: "-6d 09:00"
+    votes: 13
+    voters: 13
+    multiple: 0
+    multilimit: 0
+    anonymous: 1
+    display: 1
+    visibility: 0
+    weight: 2
+    mail_status: 1
+    mail_voter: 0
+-
+    poll_id: 3
+    question: "ماذا نسمي معرض هذا العام؟"
+    description: "العناوين الخمسة المفضلة من موضوع الأفكار. القصير أفضل، ويجب أن يكون مفهوما على الملصق."
+    user_id: 0
+    start_time: "-2d 18:00"
+    end_time: "+7d 18:00"
+    votes: 12
+    voters: 12
+    multiple: 0
+    multilimit: 0
+    anonymous: 1
+    display: 1
+    visibility: 0
+    weight: 3
+    mail_status: 1
+    mail_voter: 0
+-
+    poll_id: 4
+    question: "أي موضوع يأتي في الشهر القادم؟"
+    description: "أربعة مرشحين من دورة المواضيع. صوتوا من فضلكم حتى لو كنتم تنشرون مرة واحدة في الشهر."
+    user_id: 0
+    start_time: "-2d 12:00"
+    end_time: "+5d 12:00"
+    votes: 11
+    voters: 11
+    multiple: 0
+    multilimit: 0
+    anonymous: 1
+    display: 1
+    visibility: 0
+    weight: 4
+    mail_status: 1
+    mail_voter: 0

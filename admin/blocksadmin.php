@@ -53,8 +53,4 @@ $blockData = $blockActionsHandler->processPostData();
 $blockData->op = $op;
 $blockActionsHandler->handleActions($blockData);
 
-    if ('order' === $op) {
-    $blockActionsHandler->processOrderBlockAction($blockData);
-    }
-
 require __DIR__ . '/admin_footer.php';

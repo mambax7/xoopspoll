@@ -1,5 +1,16 @@
 <h1>XoopsPoll changelog</h1>
 
+<h2>2.1.0 RC2 [Unreleased]</h2>
+
+- Recognize dotted module versions and already updated tables when refreshing XoopsPoll.
+- Follow the direction of each question, description and option in poll pages, results and blocks.
+- Verify submitted admin forms, confirm poll cloning and retain the confirmation step for votes from cached blocks.
+- Use integer lists when filtering forum polls and updating the poll list.
+- Choose Harbor Photo Club in English or Arabic or the Classic English sample through ModuleTools. Club dates follow the import date.
+- Validate every choice before voting, serialize ballots per poll and recount from the vote log. Undo incomplete ballots on a database error.
+- Clear votes under the same per-poll lock when a poll is restarted with a reset.
+- Require XOOPS 2.7.5 or later and stop installation on older versions before any database changes.
+
 <h2>2.1.0 RC1 [2026-12-14]</h2>
 
 XOOPS 2.5.11+, PHP 8.2+

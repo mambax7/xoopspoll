@@ -15,7 +15,7 @@
         'results' to date.</p></div>
 
     <h4 class="odd">INSTALLATION</h4>
-    <p class="even">Requires PHP 8.2 or later and XOOPS 2.5.11 or later. See <code>docs/readme.txt</code> for update instructions.</p>
+    <p class="even">Requires PHP 8.2 or later and XOOPS 2.7.5 or later. See <code>docs/readme.txt</code> for update instructions.</p>
     <div style="margin-top: 1em; margin-bottom: 1em;">
         <p>No special measures are necessary, follow the standard installation process -
             extract the xoopspoll folder into the ../modules directory. Install the
