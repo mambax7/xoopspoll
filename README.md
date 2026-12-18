@@ -1,4 +1,4 @@
-# XoopsPoll 2.1.0 RC1
+# XoopsPoll 2.1.0 RC2
 
 Create single-choice or multiple-choice polls, control voting periods and display results on your site.
 
@@ -10,6 +10,10 @@ Extract the source ZIP and rename the directory containing `xoops_version.php` t
 
 [Installation and configuration](docs/readme.txt) · [Release history](CHANGELOG.md) · [License](LICENSE)
 
+## Sample polls
+
+On a disposable installation, enable the sample buttons in Preferences and open the XoopsPoll dashboard. ModuleTools 1.9.0 or later provides the data set selector. Select Harbor Photo Club in English or Arabic, click Import and confirm. Each set has two open and two closed polls relative to the import date, with anonymous example votes. Classic English keeps the original fixed dates. Import and Clear replace existing records. Back up first, especially on MyISAM tables where rollback is unavailable.
+
 ## Changes in RC1
 
 - Require confirmation on the poll page when a vote arrives without a valid form token. Count the vote once after confirmation.
@@ -19,7 +23,7 @@ Extract the source ZIP and rename the directory containing `xoops_version.php` t
 
 ## Testing
 
-Tested on XOOPS 2.7.5 RC1 with PHP 8.2. The poll index and all ten voting regression checks passed.
+Run `php -d zend.assertions=1 tests/check-club.php` from the installed module. For the ballot test, require `tests/check-ballots.php` in a CLI process and call `checkBallots($connection, $htdocs)` with a mysqli connection to an empty disposable MariaDB database and the path to the XOOPS web root.
 
 [Report a security concern privately](https://github.com/mambax7/xoopspoll/security/advisories/new). Keep sensitive details out of public issues.
 

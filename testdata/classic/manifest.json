@@ -1,0 +1,18 @@
+{
+    "label": "Classic English",
+    "language": "classic",
+    "created": "2026-12-18T18:50:00Z",
+    "module_version": "2.1.0 RC2",
+    "rows": {
+        "group_permission": 0,
+        "xoopspoll_desc": 2,
+        "xoopspoll_log": 2,
+        "xoopspoll_option": 8
+    },
+    "checksums": {
+        "group_permission.yml": "98c745f2f8511d66bbe9b340111cdcf6d2813962a4349795c8b6e56ddee5f15c",
+        "xoopspoll_desc.yml": "302f7502be3c7fcdaf7ccd9c400a45eaf8ea8ee17475b212015b2d7fa3b42897",
+        "xoopspoll_log.yml": "8a181d3f41941bf237322e1bf735b229ec111899692672bcc9247cd885553a30",
+        "xoopspoll_option.yml": "780d2ff36ac4e59fb804e70bdd4b59aff71e4684a5cf1d3787afc467b413adfb"
+    }
+}

@@ -1,0 +1,350 @@
+-
+    log_id: 1
+    poll_id: 1
+    option_id: 1
+    ip: "192.0.2.1"
+    user_id: 0
+    time: "-5d 09:21"
+-
+    log_id: 2
+    poll_id: 1
+    option_id: 1
+    ip: "192.0.2.2"
+    user_id: 0
+    time: "-5d 09:22"
+-
+    log_id: 3
+    poll_id: 1
+    option_id: 2
+    ip: "192.0.2.3"
+    user_id: 0
+    time: "-5d 09:23"
+-
+    log_id: 4
+    poll_id: 1
+    option_id: 2
+    ip: "192.0.2.4"
+    user_id: 0
+    time: "-5d 09:24"
+-
+    log_id: 5
+    poll_id: 1
+    option_id: 2
+    ip: "192.0.2.5"
+    user_id: 0
+    time: "-5d 09:25"
+-
+    log_id: 6
+    poll_id: 1
+    option_id: 2
+    ip: "192.0.2.6"
+    user_id: 0
+    time: "-5d 09:26"
+-
+    log_id: 7
+    poll_id: 1
+    option_id: 2
+    ip: "192.0.2.7"
+    user_id: 0
+    time: "-5d 09:27"
+-
+    log_id: 8
+    poll_id: 1
+    option_id: 2
+    ip: "192.0.2.8"
+    user_id: 0
+    time: "-5d 09:28"
+-
+    log_id: 9
+    poll_id: 1
+    option_id: 2
+    ip: "192.0.2.9"
+    user_id: 0
+    time: "-5d 09:29"
+-
+    log_id: 10
+    poll_id: 1
+    option_id: 2
+    ip: "192.0.2.10"
+    user_id: 0
+    time: "-5d 09:30"
+-
+    log_id: 11
+    poll_id: 1
+    option_id: 2
+    ip: "192.0.2.11"
+    user_id: 0
+    time: "-5d 09:31"
+-
+    log_id: 12
+    poll_id: 1
+    option_id: 2
+    ip: "192.0.2.12"
+    user_id: 0
+    time: "-5d 09:32"
+-
+    log_id: 13
+    poll_id: 1
+    option_id: 2
+    ip: "192.0.2.13"
+    user_id: 0
+    time: "-5d 09:33"
+-
+    log_id: 14
+    poll_id: 1
+    option_id: 3
+    ip: "192.0.2.14"
+    user_id: 0
+    time: "-5d 09:34"
+-
+    log_id: 15
+    poll_id: 2
+    option_id: 4
+    ip: "192.0.2.1"
+    user_id: 0
+    time: "-14d 18:31"
+-
+    log_id: 16
+    poll_id: 2
+    option_id: 4
+    ip: "192.0.2.2"
+    user_id: 0
+    time: "-14d 18:32"
+-
+    log_id: 17
+    poll_id: 2
+    option_id: 4
+    ip: "192.0.2.3"
+    user_id: 0
+    time: "-14d 18:33"
+-
+    log_id: 18
+    poll_id: 2
+    option_id: 4
+    ip: "192.0.2.4"
+    user_id: 0
+    time: "-14d 18:34"
+-
+    log_id: 19
+    poll_id: 2
+    option_id: 4
+    ip: "192.0.2.5"
+    user_id: 0
+    time: "-14d 18:35"
+-
+    log_id: 20
+    poll_id: 2
+    option_id: 4
+    ip: "192.0.2.6"
+    user_id: 0
+    time: "-14d 18:36"
+-
+    log_id: 21
+    poll_id: 2
+    option_id: 4
+    ip: "192.0.2.7"
+    user_id: 0
+    time: "-14d 18:37"
+-
+    log_id: 22
+    poll_id: 2
+    option_id: 4
+    ip: "192.0.2.8"
+    user_id: 0
+    time: "-14d 18:38"
+-
+    log_id: 23
+    poll_id: 2
+    option_id: 4
+    ip: "192.0.2.9"
+    user_id: 0
+    time: "-14d 18:39"
+-
+    log_id: 24
+    poll_id: 2
+    option_id: 5
+    ip: "192.0.2.10"
+    user_id: 0
+    time: "-14d 18:40"
+-
+    log_id: 25
+    poll_id: 2
+    option_id: 5
+    ip: "192.0.2.11"
+    user_id: 0
+    time: "-14d 18:41"
+-
+    log_id: 26
+    poll_id: 2
+    option_id: 5
+    ip: "192.0.2.12"
+    user_id: 0
+    time: "-14d 18:42"
+-
+    log_id: 27
+    poll_id: 2
+    option_id: 5
+    ip: "192.0.2.13"
+    user_id: 0
+    time: "-14d 18:43"
+-
+    log_id: 28
+    poll_id: 3
+    option_id: 6
+    ip: "192.0.2.1"
+    user_id: 0
+    time: "-2d 18:01"
+-
+    log_id: 29
+    poll_id: 3
+    option_id: 6
+    ip: "192.0.2.2"
+    user_id: 0
+    time: "-2d 18:02"
+-
+    log_id: 30
+    poll_id: 3
+    option_id: 6
+    ip: "192.0.2.3"
+    user_id: 0
+    time: "-2d 18:03"
+-
+    log_id: 31
+    poll_id: 3
+    option_id: 6
+    ip: "192.0.2.4"
+    user_id: 0
+    time: "-2d 18:04"
+-
+    log_id: 32
+    poll_id: 3
+    option_id: 6
+    ip: "192.0.2.5"
+    user_id: 0
+    time: "-2d 18:05"
+-
+    log_id: 33
+    poll_id: 3
+    option_id: 7
+    ip: "192.0.2.6"
+    user_id: 0
+    time: "-2d 18:06"
+-
+    log_id: 34
+    poll_id: 3
+    option_id: 7
+    ip: "192.0.2.7"
+    user_id: 0
+    time: "-2d 18:07"
+-
+    log_id: 35
+    poll_id: 3
+    option_id: 7
+    ip: "192.0.2.8"
+    user_id: 0
+    time: "-2d 18:08"
+-
+    log_id: 36
+    poll_id: 3
+    option_id: 8
+    ip: "192.0.2.9"
+    user_id: 0
+    time: "-2d 18:09"
+-
+    log_id: 37
+    poll_id: 3
+    option_id: 8
+    ip: "192.0.2.10"
+    user_id: 0
+    time: "-2d 18:10"
+-
+    log_id: 38
+    poll_id: 3
+    option_id: 9
+    ip: "192.0.2.11"
+    user_id: 0
+    time: "-2d 18:11"
+-
+    log_id: 39
+    poll_id: 3
+    option_id: 10
+    ip: "192.0.2.12"
+    user_id: 0
+    time: "-2d 18:12"
+-
+    log_id: 40
+    poll_id: 4
+    option_id: 11
+    ip: "192.0.2.1"
+    user_id: 0
+    time: "-2d 12:01"
+-
+    log_id: 41
+    poll_id: 4
+    option_id: 11
+    ip: "192.0.2.2"
+    user_id: 0
+    time: "-2d 12:02"
+-
+    log_id: 42
+    poll_id: 4
+    option_id: 11
+    ip: "192.0.2.3"
+    user_id: 0
+    time: "-2d 12:03"
+-
+    log_id: 43
+    poll_id: 4
+    option_id: 12
+    ip: "192.0.2.4"
+    user_id: 0
+    time: "-2d 12:04"
+-
+    log_id: 44
+    poll_id: 4
+    option_id: 12
+    ip: "192.0.2.5"
+    user_id: 0
+    time: "-2d 12:05"
+-
+    log_id: 45
+    poll_id: 4
+    option_id: 12
+    ip: "192.0.2.6"
+    user_id: 0
+    time: "-2d 12:06"
+-
+    log_id: 46
+    poll_id: 4
+    option_id: 12
+    ip: "192.0.2.7"
+    user_id: 0
+    time: "-2d 12:07"
+-
+    log_id: 47
+    poll_id: 4
+    option_id: 13
+    ip: "192.0.2.8"
+    user_id: 0
+    time: "-2d 12:08"
+-
+    log_id: 48
+    poll_id: 4
+    option_id: 13
+    ip: "192.0.2.9"
+    user_id: 0
+    time: "-2d 12:09"
+-
+    log_id: 49
+    poll_id: 4
+    option_id: 14
+    ip: "192.0.2.10"
+    user_id: 0
+    time: "-2d 12:10"
+-
+    log_id: 50
+    poll_id: 4
+    option_id: 14
+    ip: "192.0.2.11"
+    user_id: 0
+    time: "-2d 12:11"

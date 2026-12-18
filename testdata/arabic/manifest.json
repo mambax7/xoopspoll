@@ -1,0 +1,18 @@
+{
+    "label": "نادي الميناء للتصوير",
+    "language": "arabic",
+    "created": "2026-12-18T18:50:00Z",
+    "module_version": "2.1.0 RC2",
+    "rows": {
+        "xoopspoll_desc": 4,
+        "xoopspoll_option": 14,
+        "xoopspoll_log": 50,
+        "group_permission": 0
+    },
+    "checksums": {
+        "group_permission.yml": "db77af190a358e398438b327c135604e7c24a130775898a04efa32e3d624ff1c",
+        "xoopspoll_desc.yml": "0985dac859ab73ec34df68a0e753438ff61ce01b54379d07b3910cfe85691d9b",
+        "xoopspoll_log.yml": "9a8f946d99e2cc063d0bdb38d20bf5a49f93619e7d83dc81538cb4e6434da642",
+        "xoopspoll_option.yml": "4906fb8c04c26f7b23b500581dd74264c181f90aa38b1064541bec840e2f42f2"
+    }
+}

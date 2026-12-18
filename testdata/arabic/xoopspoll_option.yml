@@ -1,0 +1,84 @@
+-
+    option_id: 1
+    poll_id: 1
+    option_text: "صباح السبت"
+    option_count: 2
+    option_color: "blue.gif"
+-
+    option_id: 2
+    poll_id: 1
+    option_text: "صباح الأحد"
+    option_count: 11
+    option_color: "green.gif"
+-
+    option_id: 3
+    poll_id: 1
+    option_text: "صباح يوم عمل باكرا"
+    option_count: 1
+    option_color: "gold.gif"
+-
+    option_id: 4
+    poll_id: 2
+    option_text: "8x10 على حاشية بيضاء، في إطارات النادي البسيطة"
+    option_count: 9
+    option_color: "blue.gif"
+-
+    option_id: 5
+    poll_id: 2
+    option_text: "11x14 بلا حاشية، مثبتة بمشابك على سلك"
+    option_count: 4
+    option_color: "green.gif"
+-
+    option_id: 6
+    poll_id: 3
+    option_text: "لقطة واحدة، سؤال واحد"
+    option_count: 5
+    option_color: "blue.gif"
+-
+    option_id: 7
+    poll_id: 3
+    option_text: "نصف ساعة قبل الغروب"
+    option_count: 3
+    option_color: "green.gif"
+-
+    option_id: 8
+    poll_id: 3
+    option_text: "غائم في معظمه، مع فترات مشمسة"
+    option_count: 2
+    option_color: "gold.gif"
+-
+    option_id: 9
+    poll_id: 3
+    option_text: "درجات العبارة وما بعدها"
+    option_count: 1
+    option_color: "brown.gif"
+-
+    option_id: 10
+    poll_id: 3
+    option_text: "ثماني سنوات عند الساعة"
+    option_count: 1
+    option_color: "aqua.gif"
+-
+    option_id: 11
+    poll_id: 4
+    option_text: "الساعة الزرقاء"
+    option_count: 3
+    option_color: "blue.gif"
+-
+    option_id: 12
+    poll_id: 4
+    option_text: "أبواب ونوافذ"
+    option_count: 4
+    option_color: "green.gif"
+-
+    option_id: 13
+    poll_id: 4
+    option_text: "أشياء صغيرة"
+    option_count: 2
+    option_color: "gold.gif"
+-
+    option_id: 14
+    poll_id: 4
+    option_text: "ظلال"
+    option_count: 2
+    option_color: "brown.gif"

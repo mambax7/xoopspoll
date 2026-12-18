@@ -36,8 +36,8 @@
 
 use Xmf\Module\Admin;
 use Xmf\Request;
+use Xoops\ModuleTools\Common\TestdataButtons;
 use XoopsModules\Xoopspoll\{
-    Common\TestdataButtons,
     Helper,
     Utility
 };
@@ -46,6 +46,22 @@ use XoopsModules\Xoopspoll\{
 /** @var Helper $helper */
 /** @var Utility $utility */
 require_once __DIR__ . '/admin_header.php';
+$op = Request::getCmd('op', '');
+if (in_array($op, ['hide_buttons', 'show_buttons'], true)) {
+    if (Request::getMethod() !== 'POST') {
+        xoops_cp_header();
+        $label = $op === 'hide_buttons' ? CO_XOOPSPOLL_HIDE_SAMPLEDATA_BUTTONS : CO_XOOPSPOLL_SHOW_SAMPLEDATA_BUTTONS;
+        xoops_confirm(['op' => $op], 'index.php', $label, CO_XOOPSPOLL_CONFIRM);
+        xoops_cp_footer();
+        return;
+    }
+    if ($op === 'hide_buttons') {
+        TestdataButtons::hideButtons($helper);
+    } else {
+        TestdataButtons::showButtons($helper);
+    }
+    return;
+}
 xoops_cp_header();
 
 /** @var Helper $helper */
@@ -75,21 +91,9 @@ $adminObject->addInfoBoxLine(sprintf("<span class='infolabel'>" . _MD_XOOPSPOLL_
 
 $adminObject->displayNavigation(basename(__FILE__));
 
-//------------- Test Data Buttons ----------------------------
 if ($helper->getConfig('displaySampleButton')) {
-    TestdataButtons::loadButtonConfig($adminObject);
-    $adminObject->displayButton('left', '');
+    echo TestdataButtons::renderHtml($helper);
 }
-$op = Request::getString('op', 0, 'GET');
-switch ($op) {
-    case 'hide_buttons':
-        TestdataButtons::hideButtons();
-        break;
-    case 'show_buttons':
-        TestdataButtons::showButtons();
-        break;
-}
-//------------- End Test Data Buttons ----------------------------
 
 $adminObject->displayIndex();
 echo $utility::getServerStats();
