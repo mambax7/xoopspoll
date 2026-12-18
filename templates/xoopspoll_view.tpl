@@ -3,10 +3,10 @@
     <table class='outer center width90' style='margin: auto;'>
         <thead>
         <tr>
-            <th class='center' colspan='2'><{$poll.question}></th>
+            <th class='center' dir='auto' colspan='2'><{$poll.question}></th>
         </tr>
         <tr>
-            <td class='head center' colspan='2'>
+            <td class='head center' dir='auto' colspan='2'>
                 <{$poll.description}>
             </td>
         </tr>
@@ -14,8 +14,8 @@
         <tbody>
         <{foreach item=option from=$poll.options|default:null}>
             <tr class='<{cycle values="odd,even"}>'>
-                <td class='right width40' style='padding: 0 1em;'><{$option.input}></td>
-                <td class='left'><{$option.text}></td>
+                <td class='width40' style='text-align: end; padding: 0 1em;'><{$option.input}></td>
+                <td dir='auto' style='text-align: start;'><{$option.text}></td>
             </tr>
         <{/foreach}>
         </tbody>

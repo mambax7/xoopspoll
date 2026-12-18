@@ -10,8 +10,8 @@
             <thead>
             <tr>
                 <th class='center'><{$smarty.const._AM_XOOPSPOLL_DISPLAYBLOCK}></th>
-                <th class='left'><{$smarty.const._AM_XOOPSPOLL_DISPLAYORDER}></th>
-                <th class='left'><{$smarty.const._AM_XOOPSPOLL_POLLQUESTION}></th>
+                <th style='text-align: start;'><{$smarty.const._AM_XOOPSPOLL_DISPLAYORDER}></th>
+                <th style='text-align: start;'><{$smarty.const._AM_XOOPSPOLL_POLLQUESTION}></th>
                 <th class='center'><{$smarty.const._AM_XOOPSPOLL_VOTERS}></th>
                 <th class='center'><{$smarty.const._AM_XOOPSPOLL_VOTES}></th>
                 <th class='center'><{$smarty.const._AM_XOOPSPOLL_START_TIME}></th>
@@ -20,7 +20,7 @@
             </tr>
             </thead>
             <tfoot>
-            <tr class='right bg3'>
+            <tr class='bg3' style='text-align: end;'>
                 <td class='center' colspan='2'>
                     <input type='hidden' name='op' value='quickupdate'>
                     <input type='submit' value='<{$smarty.const._SUBMIT}>'>
@@ -45,10 +45,9 @@
                         <{html_image file=$pollItem.buttons.forum.file href=$pollItem.buttons.forum.href
                         alt=$pollItem.buttons.forum.alt title=$pollItem.buttons.forum.alt}>&nbsp;
                         <{/if}>
-                        <{$pollItem.question}>
+                        <bdi><{$pollItem.question}></bdi>
                     </td>
 
-                    <{*      <td><{$pollItem.question}></td> *}>
                     <td class='center'><{$pollItem.voters}></td>
                     <td class='center'><{$pollItem.votes}></td>
                     <td class='center'><{$pollItem.xuStartFormattedTime}></td>
@@ -64,20 +63,6 @@
                         alt=$pollItem.buttons.delete.alt title=$pollItem.buttons.delete.alt}>
                         <{html_image file=$pollItem.buttons.log.file href=$pollItem.buttons.log.href
                         alt=$pollItem.buttons.log.alt title=$pollItem.buttons.log.alt}>
-                        <{*
-                                <a href='" . $_SERVER['SCRIPT_NAME'] . "?op=edit&amp;poll_id={$id}'>
-                                  <img src='" . $pathIcon16 . DIRECTORY_SEPARATOR . "edit.png' alt='" . _AM_XOOPSPOLL_EDITPOLL . "' title='" . _AM_XOOPSPOLL_EDITPOLL . "'>
-                                </a>
-                                <a href='" . $_SERVER['SCRIPT_NAME'] . "?op=clone&amp;poll_id={$id}'>
-                                  <img src='" . $pathIcon16 . DIRECTORY_SEPARATOR . "editcopy.png' alt='" . _AM_XOOPSPOLL_CLONE . "' title='" . _AM_XOOPSPOLL_CLONE."'>
-                                </a>
-                                <a href='" . $_SERVER['SCRIPT_NAME'] . "?op=delete&amp;poll_id={$id}'>
-                                  <img src='" . $pathIcon16 . DIRECTORY_SEPARATOR . "delete.png' alt='" . _DELETE . "' title='" . _DELETE . "'>
-                                </a>
-                                <a href='" . $_SERVER['SCRIPT_NAME'] . "?op=log&amp;poll_id={$id}'>
-                                  <img src='" . $pathIcon16 . DIRECTORY_SEPARATOR . "search.png' alt='" . _AM_XOOPSPOLL_VIEWLOG . "' title='" . _AM_XOOPSPOLL_VIEWLOG."'>\n"
-                                </a>
-                        *}>
                     </td>
                 </tr>
             <{/foreach}>
@@ -86,6 +71,6 @@
         </table>
     </form>
     <{if !empty($rendered_nav)}>
-        <div class='right floatcenter1'><{$rendered_nav}></div>
+        <div class='floatcenter1' style='text-align: end;'><{$rendered_nav}></div>
     <{/if}>
 </div>

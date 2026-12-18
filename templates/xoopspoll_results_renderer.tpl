@@ -2,14 +2,14 @@
     <table class='floatcenter1' style='margin: 1px auto;'>
         <thead>
         <tr>
-            <th colspan='2'><{$poll.question}></th>
+            <th dir='auto' colspan='2'><{$poll.question}></th>
         </tr>
         </thead>
         <tr>
-            <td class='head' colspan='2'><{$poll.description}></td>
+            <td class='head' dir='auto' colspan='2'><{$poll.description}></td>
         </tr>
         <tr>
-            <td class='head right italic x-small' colspan='2'><{$poll.end_text}></td>
+            <td class='head italic x-small' style='text-align: end;' colspan='2'><{$poll.end_text}></td>
         </tr>
         <{if '' != $visible_msg|default:''}>
             <tr>
@@ -18,14 +18,14 @@
         <{else}>
             <{foreach item=option from=$poll.options|default:null}>
             <tr>
-                <td class='even left width40 pad5'><{$option.text}></td>
-                <td class='odd left'><{$option.image}> <{$option.percent}></td>
+                <td class='even width40 pad5' dir='auto' style='text-align: start;'><{$option.text}></td>
+                <td class='odd' style='text-align: start;'><{$option.image}> <{$option.percent}></td>
             </tr>
             <{/foreach}>
             <{if !empty($disp_votes)}>
             <tr>
-                <td class='foot right pad10'><{$poll.totalVotes}></td>
-                <td class='foot left pad10'><{$poll.totalVoters}></td>
+                <td class='foot pad10' style='text-align: end;'><{$poll.totalVotes}></td>
+                <td class='foot pad10' style='text-align: start;'><{$poll.totalVoters}></td>
             </tr>
             <tr class='foot positop bottom'>
                 <td colspan='2'><{$poll.vote}></td>

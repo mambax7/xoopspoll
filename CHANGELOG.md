@@ -2,6 +2,7 @@
 
 <h2>2.1.0 RC2 [Unreleased]</h2>
 
+- Follow the direction of each question, description and option in poll pages, results and blocks.
 - Verify submitted admin forms, confirm poll cloning and retain the confirmation step for votes from cached blocks.
 - Use integer lists when filtering forum polls and updating the poll list.
 - Choose Harbor Photo Club in English or Arabic or the Classic English sample through ModuleTools. Club dates follow the import date.

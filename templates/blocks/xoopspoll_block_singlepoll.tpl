@@ -3,7 +3,7 @@
         <table class='outer' style='margin-top: 1px;'>
             <thead>
             <tr>
-                <th class='center' colspan='2'>
+                <th class='center' dir='auto' colspan='2'>
                     <input type='hidden' name='poll_id' value='<{$block.id}>'>
                     <{$block.question}>
                 </th>
@@ -13,8 +13,8 @@
                 <{* Show results *}>
                 <{foreach item=option from=$block.options|default:null}>
                 <tr class='<{cycle values="even,odd"}>'>
-                    <td class='width30 left'><{$option.text}></td>
-                    <td class='left' style='margin-left: 1em;'>
+                    <td class='width30' dir='auto' style='text-align: start;'><{$option.text}></td>
+                    <td style='text-align: start; margin-inline-start: 1em;'>
                         <{$option.percent}><{if $block.dispVotes}> (<{$option.count}>)<{/if}><br>
                         <div class='width90'><img
                                     src='<{$xoops_url}>/modules/xoopspoll/assets/images/colorbars/<{$option.color}>'
@@ -30,7 +30,7 @@
                 <tr class='<{cycle values="even,odd"}>'>
                     <td class='center'><input type='<{$block.optionType}>' name='<{$block.optionName}>'
                                               value='<{$option.id}>'></td>
-                    <td class='left'><{$option.text}></td>
+                    <td dir='auto' style='text-align: start;'><{$option.text}></td>
                 </tr>
                 <{/foreach}>
                 <{if ("" != $block.lang_multi)}>
@@ -41,9 +41,9 @@
                 <{else}>
                 <tr class='<{cycle values="even,odd"}>'>
                     <td class='center' colspan='2'>
-                        <select name='<{$block.optionName}>'<{if ($block.multiple)}> multiple<{/if}>>
+                        <select dir='auto' name='<{$block.optionName}>'<{if ($block.multiple)}> multiple<{/if}>>
                             <{foreach item=option from=$block.options|default:null}>
-                            <option value='<{$option.id}>'><{$option.text}></option>
+                            <option dir='auto' value='<{$option.id}>'><{$option.text}></option>
                             <{/foreach}>
                         </select>
                         <{if ("" != $block.lang_multi)}>

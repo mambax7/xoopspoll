@@ -218,6 +218,7 @@ class Poll extends \XoopsObject
         $pollForm->addElement($authorLabel);
         $pollForm->addElement(new \XoopsFormText(\_AM_XOOPSPOLL_DISPLAYORDER, 'weight', 6, 5, $this->getVar('weight')));
         $questionText = new \XoopsFormText(\_AM_XOOPSPOLL_POLLQUESTION, 'question', 50, 255, $this->getVar('question', 'E'));
+        $questionText->setExtra('dir="auto"');
         $pollForm->addElement($questionText, true);
         /*
                 $descTarea = new \XoopsFormTextarea(_AM_XOOPSPOLL_POLLDESC, "description", $this->getVar('description', 'E'));

@@ -18,9 +18,9 @@
     <{section name=i loop=$polls}>
         <tr class='<{cycle values="odd,even"}>'>
             <{if $polls[i].canVote}>
-            <td><a href='index.php?poll_id=<{$polls[i].pollId}>'><{$polls[i].pollQuestion}></a></td>
+            <td><a href='index.php?poll_id=<{$polls[i].pollId}>'><bdi><{$polls[i].pollQuestion}></bdi></a></td>
             <{else}>
-            <td><{$polls[i].pollQuestion}></td>
+            <td><bdi><{$polls[i].pollQuestion}></bdi></td>
             <{/if}>
             <{if !empty($disp_votes)}>
             <{if $polls[i].visible }>
@@ -40,12 +40,12 @@
             <td class='center'><{$polls[i].pollEnd}></td>
             <{/if}>
             <{if $polls[i].visible && ($polls[i].pollVotes > 0) }>
-            <td class='right'><a href='pollresults.php?poll_id=<{$polls[i].pollId}>'><img class='alignmiddle'
+            <td style='text-align: end;'><a href='pollresults.php?poll_id=<{$polls[i].pollId}>'><img class='alignmiddle'
                                                                                           src='<{$results_link_icon}>'
                                                                                           alt='<{$lang_results}>'
                                                                                           title='<{$lang_results}>'> <{$lang_results}>
                 </a></td>
-            <{*    <td class='right'><a href='pollresults.php?poll_id=<{$polls[i].pollId}>'><{$lang_results}></a></td> *}>
+            <{*    <td style='text-align: end;'><a href='pollresults.php?poll_id=<{$polls[i].pollId}>'><{$lang_results}></a></td> *}>
             <{else}>
             <td>&nbsp;</td>
             <{/if}>

@@ -195,7 +195,9 @@ class OptionHandler extends \XoopsPersistableObjectHandler
                 "<img src='" . $GLOBALS['xoops']->url('modules/xoopspoll' . '/assets/images/colorbars/' . $optObj->getVar('option_color')) . "'" . " name='option_color_image[{$i}]'" . " id='option_color_image[{$i}]'" . " style='width: 30px; height: 15px;'" . " class='alignmiddle'" . " alt=''><br>"
             );
 
-            $optionTray->addElement(new \XoopsFormText('', "option_text[{$i}]", 50, 255, $optObj->getVar('option_text')));
+            $text = new \XoopsFormText('', "option_text[{$i}]", 50, 255, $optObj->getVar('option_text'));
+            $text->setExtra('dir="auto"');
+            $optionTray->addElement($text);
             $optionTray->addElement(new \XoopsFormHidden("option_id[{$i}]", $optObj->getVar('option_id')));
             $optionTray->addElement($colorSelect);
             $optionTray->addElement($colorLabel);
