@@ -120,6 +120,8 @@ namespace {
             BEGIN IF NEW.option_id=4 THEN SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='fixture'; END IF; END");
         $conn->query("CREATE TRIGGER fail_count BEFORE UPDATE ON xoopspoll_option FOR EACH ROW
             BEGIN IF NEW.option_id=2 AND NEW.option_count>0 AND @fail_count=1 THEN SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='fixture'; END IF; END");
+        $conn->query("CREATE TRIGGER fail_total BEFORE UPDATE ON xoopspoll_desc FOR EACH ROW
+            BEGIN IF @fail_total=1 THEN SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='fixture'; END IF; END");
         $failed = [];
         $check = static function ($ok, $name) use (&$failed) {
             echo ($ok ? 'PASS ' : 'FAIL ') . $name . PHP_EOL;
@@ -131,10 +133,12 @@ namespace {
             (SELECT COUNT(*) FROM xoopspoll_log), (SELECT SUM(option_count) FROM xoopspoll_option),
             votes, voters FROM xoopspoll_desc WHERE poll_id=1')->fetch_row());
         foreach (['other poll' => [3], 'single choice' => [1, 2], 'missing' => [1, 99],
-            'duplicate' => [1, 1], 'limit' => [1, 2, 4], 'second insert' => [1, 4], 'failed count' => [1, 2]] as $name => $ids) {
+            'duplicate' => [1, 1], 'limit' => [1, 2, 4], 'malformed' => ['1x'], 'nested' => [[1]],
+            'second insert' => [1, 4], 'failed count' => [1, 2], 'failed total' => [1, 2]] as $name => $ids) {
             $conn->query('DELETE FROM xoopspoll_log');
             $conn->query('UPDATE xoopspoll_option SET option_count=0');
             $conn->query('SET @fail_count=' . (int) ($name === 'failed count'));
+            $conn->query('SET @fail_total=' . (int) ($name === 'failed total'));
             $poll = $polls->get(1);
             $poll->setVar('multiple', (int) ($name !== 'single choice'));
             $poll->setVar('multilimit', 2);
@@ -142,8 +146,8 @@ namespace {
         }
         $conn->query('DELETE FROM xoopspoll_log');
         $conn->query('UPDATE xoopspoll_option SET option_count=0');
-        $conn->query('SET @fail_count=0');
-        $check($poll->vote([1, 2], '192.0.2.1', time()), 'valid ballot');
+        $conn->query('SET @fail_count=0, @fail_total=0');
+        $check($poll->vote(['1', '2'], '192.0.2.1', time()), 'valid ballot');
         $conn->query("UPDATE xoopspoll_desc SET question='edited' WHERE poll_id=1");
         $polls->updateCount($poll);
         $check($counts() === [2, 2, 2, 1] && $polls->get(1)->getVar('question') === 'edited', 'recount preserves concurrent edit');
@@ -154,4 +158,3 @@ namespace {
         }
     }
 }
-
