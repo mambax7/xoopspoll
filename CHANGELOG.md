@@ -2,6 +2,7 @@
 
 <h2>2.1.0 RC2 [Unreleased]</h2>
 
+- Recognize dotted module versions and already updated tables when refreshing XoopsPoll.
 - Follow the direction of each question, description and option in poll pages, results and blocks.
 - Verify submitted admin forms, confirm poll cloning and retain the confirmation step for votes from cached blocks.
 - Use integer lists when filtering forum polls and updating the poll list.

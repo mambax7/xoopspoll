@@ -38,9 +38,12 @@ function xoopspollChangeTableName(\XoopsDatabase $db, $fromTable, $toTable): boo
         $toThisTable = $db->prefix("{$toTable}");
     */
     $helper  = Helper::getInstance();
+    if (!Utility::dbTableExists($db, $fromTable)) {
+        return Utility::dbTableExists($db, $toTable);
+    }
     $success = false;
-    if (Utility::dbTableExists($db, $fromTable) && !Utility::dbTableExists($db, $toTable)) {
-        $sql     = 'ALTER TABLE ' . $db->prefix((string)$fromTable) . ' RENAME ' . $db->prefix('{$toTable}');
+    if (!Utility::dbTableExists($db, $toTable)) {
+        $sql     = 'ALTER TABLE ' . $db->prefix((string)$fromTable) . ' RENAME ' . $db->prefix($toTable);
         $success = $db->queryF($sql);
         if (false === $success) {
             $moduleHandler   = $helper->getHandler('Module');
@@ -68,11 +71,14 @@ function xoops_module_update_xoopspoll(\XoopsModule $module, $prev_version): boo
         /* module specific part */
         require_once $helper->path('include/oninstall.php');
 
-        $installedVersion = (int)$prev_version;
+        // Older installations stored 140, current XOOPS stores a dotted version.
+        $before140 = ctype_digit((string) $prev_version)
+            ? (int) $prev_version < 140
+            : version_compare((string) $prev_version, '1.40', '<');
         xoops_loadLanguage('admin', 'xoopspoll');
         $db      = \XoopsDatabaseFactory::getDatabaseConnection();
         $success = true;
-        if ($installedVersion < 140) {
+        if ($before140) {
             /* add column for poll anonymous which was created in versions prior
              * to 1.40 of xoopspoll but not automatically created
              */
