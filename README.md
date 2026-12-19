@@ -1,8 +1,14 @@
-# XoopsPoll 2.1.0 RC2
+# XoopsPoll 2.1.0
 
 Create single-choice or multiple-choice polls, control voting periods and display results on your site.
 
-**Requires PHP 8.2 or later and XOOPS 2.7.5 or later.** This release candidate is intended for testing.
+**Requires PHP 8.2 or later and XOOPS 2.7.5 or later.**
+
+## 2.1.0 Final
+
+Polls validate choices and serialize voting and resets for each poll. A recount preserves question edits. On MyISAM, an interrupted vote or reset may require a recount or repair. Back up before administrative changes. Mixed-language labels stay next to their voting controls.
+
+[Releases](https://github.com/mambax7/xoopspoll/releases)
 
 ## Installation
 
