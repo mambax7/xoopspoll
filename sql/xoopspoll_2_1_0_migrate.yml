@@ -9,13 +9,13 @@ xoopspoll_option:
             attributes: " mediumint(8) unsigned  NOT NULL  DEFAULT '0' "
         -
             name: option_text
-            attributes: " varchar(255)  NOT NULL  DEFAULT '''''' "
+            attributes: " varchar(255)  NOT NULL  DEFAULT '' "
         -
             name: option_count
             attributes: " smallint(5) unsigned  NOT NULL  DEFAULT '0' "
         -
             name: option_color
-            attributes: " varchar(25)  NOT NULL  DEFAULT '''''' "
+            attributes: " varchar(25)  NOT NULL  DEFAULT '' "
     keys:
         poll_id:
             columns: poll_id
@@ -31,7 +31,7 @@ xoopspoll_desc:
             attributes: ' mediumint(8) unsigned  NOT NULL auto_increment'
         -
             name: question
-            attributes: " varchar(255)  NOT NULL  DEFAULT '''''' "
+            attributes: " varchar(255)  NOT NULL  DEFAULT '' "
         -
             name: description
             attributes: ' tinytext  NOT NULL '
@@ -104,7 +104,7 @@ xoopspoll_log:
             attributes: " int(10) unsigned  NOT NULL  DEFAULT '0' "
         -
             name: ip
-            attributes: " char(15)  NOT NULL  DEFAULT '''''' "
+            attributes: " char(15)  NOT NULL  DEFAULT '' "
         -
             name: user_id
             attributes: " int(5) unsigned  NOT NULL  DEFAULT '0' "
