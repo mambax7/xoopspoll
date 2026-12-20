@@ -549,7 +549,7 @@ switch ($op) {
         $poll_form = new \XoopsThemeForm(_MD_POLL_ADDMORE, 'poll_form', 'polls.php', 'post', true);
         $poll_form->addElement(new \XoopsFormLabel(_MD_POLL_POLLQUESTION, $question));
         if ('xoopspoll' === $pollmodules) {
-            $option_tray = $xpOptHandler->renderOptionFormTray($poll_id);
+            $option_tray = $xpOptHandler->renderOptionFormTray((int) $poll_id);
         } else {
             $option_tray    = new \XoopsFormElementTray(_MD_POLL_POLLOPTIONS, '');
             $barcolor_array = \XoopsLists::getImgListAsArray($GLOBALS['xoops']->path("modules/{$pollmodules}/assets/images/colorbars/"));

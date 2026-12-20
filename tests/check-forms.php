@@ -70,3 +70,9 @@ foreach (['edit_ok' => 'updateBlock', 'clone_ok' => 'isBlockCloned', 'delete' =>
     assert($op === 'delete' || in_array('7200', $args, true));
 }
 echo "PASS form tokens, one-time use and block actions\n";
+
+foreach (['irmtfan', 'trunk_5_00'] as $example) {
+    $source = file_get_contents(dirname(__DIR__) . "/extras/newbb_5x/$example/polls.php");
+    assert(str_contains($source, '->renderOptionFormTray((int) $poll_id)'), "$example must pass the integer ID to the option renderer");
+}
+echo "PASS legacy NewBB option forms pass an integer poll ID\n";
