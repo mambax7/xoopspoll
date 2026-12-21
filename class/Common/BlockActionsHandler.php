@@ -77,7 +77,8 @@ class BlockActionsHandler
         $write = in_array($blockData->op, ['edit_ok', 'clone_ok'], true)
             || ($blockData->op === 'delete' && $blockData->ok === 1);
         // orderBlock consumes its own token.
-        if (($write && !Helper::verifiedPost()) || ($blockData->op === 'order' && Request::getMethod() !== 'POST')) {
+        if (($write && !Helper::verifiedPost())
+            || ($blockData->op === 'order' && (Request::getMethod() !== 'POST' || Request::getString('XOOPS_TOKEN_REQUEST', '', 'POST') === ''))) {
             \redirect_header('blocksadmin.php', 3, \_NOPERM);
             return;
         }

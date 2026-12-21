@@ -1,5 +1,13 @@
 <h1>XoopsPoll changelog</h1>
 
+<h2>2.1.0 Final [2026-12-21]</h2>
+
+- Identify the optional remote version helper as XoopsPoll (#4).
+- Use an integer poll ID in both legacy NewBB examples when building the options form (#10).
+- Keep each option next to its voting control in both reading directions.
+- Test that a recount repairs stale totals without overwriting a question edit.
+- MyISAM cannot roll back an interrupted vote or reset. A server or connection failure may require a recount or repair.
+
 <h2>2.1.0 RC2 [2026-12-18]</h2>
 
 - Recognize dotted module versions and already updated tables when refreshing XoopsPoll.

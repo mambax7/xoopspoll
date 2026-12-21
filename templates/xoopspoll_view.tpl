@@ -15,7 +15,7 @@
         <{foreach item=option from=$poll.options|default:null}>
             <tr class='<{cycle values="odd,even"}>'>
                 <td class='width40' style='text-align: end; padding: 0 1em;'><{$option.input}></td>
-                <td dir='auto' style='text-align: start;'><{$option.text}></td>
+                <td style='text-align: start;'><bdi dir='auto'><{$option.text}></bdi></td>
             </tr>
         <{/foreach}>
         </tbody>

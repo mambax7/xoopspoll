@@ -148,7 +148,8 @@ namespace {
         $conn->query('UPDATE xoopspoll_option SET option_count=0');
         $conn->query('SET @fail_count=0, @fail_total=0');
         $check($poll->vote(['1', '2'], '192.0.2.1', time()), 'valid ballot');
-        $conn->query("UPDATE xoopspoll_desc SET question='edited' WHERE poll_id=1");
+        $conn->query("UPDATE xoopspoll_desc SET question='edited', votes=0, voters=0 WHERE poll_id=1");
+        $check($counts() === [2, 2, 0, 0], 'seed stale poll totals');
         $polls->updateCount($poll);
         $check($counts() === [2, 2, 2, 1] && $polls->get(1)->getVar('question') === 'edited', 'recount preserves concurrent edit');
         $check(!$poll->vote(1, '192.0.2.1', time()) && $counts() === [2, 2, 2, 1], 'second submission');

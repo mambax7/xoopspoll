@@ -284,6 +284,11 @@ class Blocksadmin
             \trigger_error("Query Failed! SQL: $sql Error: " . $this->db->error(), \E_USER_ERROR);
         }
 
+        $sql = \sprintf("DELETE FROM %s WHERE gperm_itemid = %u AND gperm_modid = 1 AND gperm_name = 'block_read'", $this->db->prefix('group_permission'), $bid);
+        if (!$this->db->queryF($sql)) {
+            \trigger_error($this->db->error(), \E_USER_ERROR);
+        }
+
         $this->helper->redirect('admin/blocksadmin.php?op=list', 1, _AM_DBUPDATED);
     }
 
@@ -565,7 +570,7 @@ class Blocksadmin
                 }
             }
         }
-        $sql = \sprintf('DELETE FROM %s WHERE gperm_itemid = %u', $this->db->prefix('group_permission'), $bid);
+        $sql = \sprintf("DELETE FROM %s WHERE gperm_itemid = %u AND gperm_modid = 1 AND gperm_name = 'block_read'", $this->db->prefix('group_permission'), $bid);
         $this->db->query($sql);
         if (!empty($groups)) {
             foreach ($groups as $grp) {
@@ -635,7 +640,7 @@ class Blocksadmin
                     }
                 }
             }
-            $sql = \sprintf('DELETE FROM `%s` WHERE gperm_itemid = %u', $this->db->prefix('group_permission'), $bid[$i]);
+            $sql = \sprintf("DELETE FROM `%s` WHERE gperm_itemid = %u AND gperm_modid = 1 AND gperm_name = 'block_read'", $this->db->prefix('group_permission'), $bid[$i]);
             $this->db->query($sql);
             if (!empty($groups[$i])) {
                 foreach ($groups[$i] as $grp) {

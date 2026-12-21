@@ -6,16 +6,16 @@ xoopspoll_option:
             attributes: ' int(10) unsigned  NOT NULL auto_increment'
         -
             name: poll_id
-            attributes: ' mediumint(8) unsigned  NOT NULL  DEFAULT ''0'' '
+            attributes: " mediumint(8) unsigned  NOT NULL  DEFAULT '0' "
         -
             name: option_text
-            attributes: ' varchar(255)  NOT NULL  DEFAULT '''' '
+            attributes: " varchar(255)  NOT NULL  DEFAULT '' "
         -
             name: option_count
-            attributes: ' smallint(5) unsigned  NOT NULL  DEFAULT ''0'' '
+            attributes: " smallint(5) unsigned  NOT NULL  DEFAULT '0' "
         -
             name: option_color
-            attributes: ' varchar(25)  NOT NULL  DEFAULT '''' '
+            attributes: " varchar(25)  NOT NULL  DEFAULT '' "
     keys:
         poll_id:
             columns: poll_id
@@ -31,49 +31,49 @@ xoopspoll_desc:
             attributes: ' mediumint(8) unsigned  NOT NULL auto_increment'
         -
             name: question
-            attributes: ' varchar(255)  NOT NULL  DEFAULT '''' '
+            attributes: " varchar(255)  NOT NULL  DEFAULT '' "
         -
             name: description
             attributes: ' tinytext  NOT NULL '
         -
             name: user_id
-            attributes: ' int(5) unsigned  NOT NULL  DEFAULT ''0'' '
+            attributes: " int(5) unsigned  NOT NULL  DEFAULT '0' "
         -
             name: start_time
-            attributes: ' int(10) unsigned  NOT NULL  DEFAULT ''0'' '
+            attributes: " int(10) unsigned  NOT NULL  DEFAULT '0' "
         -
             name: end_time
-            attributes: ' int(10) unsigned  NOT NULL  DEFAULT ''0'' '
+            attributes: " int(10) unsigned  NOT NULL  DEFAULT '0' "
         -
             name: votes
-            attributes: ' smallint(5) unsigned  NOT NULL  DEFAULT ''0'' '
+            attributes: " smallint(5) unsigned  NOT NULL  DEFAULT '0' "
         -
             name: voters
-            attributes: ' smallint(5) unsigned  NOT NULL  DEFAULT ''0'' '
+            attributes: " smallint(5) unsigned  NOT NULL  DEFAULT '0' "
         -
             name: multiple
-            attributes: ' tinyint(1) unsigned  NOT NULL  DEFAULT ''0'' '
+            attributes: " tinyint(1) unsigned  NOT NULL  DEFAULT '0' "
         -
             name: multilimit
-            attributes: ' tinyint(63) unsigned  NOT NULL  DEFAULT ''0'' '
+            attributes: " tinyint(63) unsigned  NOT NULL  DEFAULT '0' "
         -
             name: anonymous
-            attributes: ' tinyint(1) unsigned  NOT NULL  DEFAULT ''0'' '
+            attributes: " tinyint(1) unsigned  NOT NULL  DEFAULT '0' "
         -
             name: display
-            attributes: ' tinyint(1) unsigned  NOT NULL  DEFAULT ''0'' '
+            attributes: " tinyint(1) unsigned  NOT NULL  DEFAULT '0' "
         -
             name: visibility
-            attributes: ' int(3) unsigned  NOT NULL  DEFAULT ''0'' '
+            attributes: " int(3) unsigned  NOT NULL  DEFAULT '0' "
         -
             name: weight
-            attributes: ' smallint(5) unsigned  NOT NULL  DEFAULT ''0'' '
+            attributes: " smallint(5) unsigned  NOT NULL  DEFAULT '0' "
         -
             name: mail_status
-            attributes: ' tinyint(1) unsigned  NOT NULL  DEFAULT ''0'' '
+            attributes: " tinyint(1) unsigned  NOT NULL  DEFAULT '0' "
         -
             name: mail_voter
-            attributes: ' tinyint(1) unsigned  NOT NULL  DEFAULT ''0'' '
+            attributes: " tinyint(1) unsigned  NOT NULL  DEFAULT '0' "
     keys:
         display:
             columns: 'display, start_time, end_time'
@@ -98,19 +98,19 @@ xoopspoll_log:
             attributes: ' int(10) unsigned  NOT NULL auto_increment'
         -
             name: poll_id
-            attributes: ' mediumint(8) unsigned  NOT NULL  DEFAULT ''0'' '
+            attributes: " mediumint(8) unsigned  NOT NULL  DEFAULT '0' "
         -
             name: option_id
-            attributes: ' int(10) unsigned  NOT NULL  DEFAULT ''0'' '
+            attributes: " int(10) unsigned  NOT NULL  DEFAULT '0' "
         -
             name: ip
-            attributes: ' char(15)  NOT NULL  DEFAULT '''' '
+            attributes: " char(15)  NOT NULL  DEFAULT '' "
         -
             name: user_id
-            attributes: ' int(5) unsigned  NOT NULL  DEFAULT ''0'' '
+            attributes: " int(5) unsigned  NOT NULL  DEFAULT '0' "
         -
             name: time
-            attributes: ' int(10) unsigned  NOT NULL  DEFAULT ''0'' '
+            attributes: " int(10) unsigned  NOT NULL  DEFAULT '0' "
     keys:
         poll_id:
             columns: poll_id

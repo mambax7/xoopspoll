@@ -37,6 +37,10 @@ if (empty($GLOBALS['xoopsUserIsAdmin']) || !$GLOBALS['xoopsUser']->isAdmin($mid)
 
 if ($op === 'clear') {
     if (Request::getMethod() === 'POST' && Request::getInt('ok', 0, 'POST') === 1) {
+        if (Request::getString('XOOPS_TOKEN_REQUEST', '', 'POST') === '') {
+            redirect_header($helper->url('admin/index.php'), 3, _NOPERM);
+            return;
+        }
         $sample->clearData();
     } else {
         xoops_cp_header();

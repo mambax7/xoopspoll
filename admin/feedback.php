@@ -74,13 +74,13 @@ switch ($op) {
         $body        .= $fb_content;
         $xoopsMailer = xoops_getMailer();
         $xoopsMailer->useMail();
-        $xoopsMailer->setToEmails($GLOBALS['xoopsModule']->getInfo('author_mail'));
+        $xoopsMailer->setToEmails($feedback->getRecipient());
         $xoopsMailer->setFromEmail($your_mail);
         $xoopsMailer->setFromName($your_name);
         $xoopsMailer->setSubject($title);
         $xoopsMailer->multimailer->isHTML(true);
         $xoopsMailer->setBody($body);
-        $ret = $xoopsMailer->send();
+        $ret = [] !== $xoopsMailer->toEmails && $xoopsMailer->send();
         if ($ret) {
             redirect_header('index.php', 3, constant('CO_' . $moduleDirNameUpper . '_' . 'FB_SEND_SUCCESS'));
         }

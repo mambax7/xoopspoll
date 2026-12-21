@@ -231,7 +231,7 @@ switch ($op) {
         unset($poll_obj);
         $poll_form = new \XoopsThemeForm(_MD_POLL_ADDMORE, 'poll_form', 'polls.php', 'post', true);
         $poll_form->addElement(new \XoopsFormLabel(_MD_POLL_POLLQUESTION, $question));
-        $option_tray = $xpOptHandler->renderOptionFormTray($poll_id);
+        $option_tray = $xpOptHandler->renderOptionFormTray((int) $poll_id);
         $poll_form->addElement($option_tray);
         $poll_form->addElement(new \XoopsFormButtonTray('poll_submit', _SUBMIT, 'submit'));
         $poll_form->addElement(new \XoopsFormHidden('op', 'savemore'));

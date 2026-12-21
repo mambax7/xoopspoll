@@ -38,6 +38,7 @@ use Xmf\Module\Admin;
 use Xmf\Request;
 use Xoops\ModuleTools\Common\TestdataButtons;
 use XoopsModules\Xoopspoll\{
+    Common\TestdataButtons as LocalTestdataButtons,
     Helper,
     Utility
 };
@@ -46,7 +47,7 @@ use XoopsModules\Xoopspoll\{
 /** @var Helper $helper */
 /** @var Utility $utility */
 require_once __DIR__ . '/admin_header.php';
-$op = Request::getCmd('op', '');
+$op = Request::getCmd('op', Request::getCmd('op', '', 'GET'), 'POST');
 if (in_array($op, ['hide_buttons', 'show_buttons'], true)) {
     if (Request::getMethod() !== 'POST') {
         xoops_cp_header();
@@ -55,10 +56,14 @@ if (in_array($op, ['hide_buttons', 'show_buttons'], true)) {
         xoops_cp_footer();
         return;
     }
+    if (!Helper::verifiedPost()) {
+        redirect_header('index.php', 3, _NOPERM);
+        return;
+    }
     if ($op === 'hide_buttons') {
-        TestdataButtons::hideButtons($helper);
+        LocalTestdataButtons::hideButtons();
     } else {
-        TestdataButtons::showButtons($helper);
+        LocalTestdataButtons::showButtons();
     }
     return;
 }

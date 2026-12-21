@@ -43,7 +43,7 @@ $xoopsSecurity = new \XoopsSecurity();
 $blocksadmin = new Blocksadmin($xoopsDB, $helper, $xoopsModule, $xoopsSecurity);
 
 // Call the handleActions method
-$op = Request::getCmd('op', 'list');
+$op = Request::getCmd('op', Request::getCmd('op', 'list', 'GET'), 'POST');
 
 // Instantiate the BlockActionsHandler
 $blockActionsHandler = new BlockActionsHandler($blocksadmin);
