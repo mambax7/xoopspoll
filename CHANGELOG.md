@@ -1,6 +1,6 @@
 <h1>XoopsPoll changelog</h1>
 
-<h2>2.1.0 Final [2026-12-23]</h2>
+<h2>2.1.0 Final [2026-12-21]</h2>
 
 - Identify the optional remote version helper as XoopsPoll (#4).
 - Use an integer poll ID in both legacy NewBB examples when building the options form (#10).
