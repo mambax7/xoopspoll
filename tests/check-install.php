@@ -36,8 +36,18 @@ class XoopsEditorHandler
 }
 
 $root = dirname(__DIR__);
+$constantsBeforeLanguage = get_defined_constants(true)['user'];
 require $root . '/language/english/modinfo.php';
+$labels = array_diff_key(get_defined_constants(true)['user'], $constantsBeforeLanguage);
 require $root . '/xoops_version.php';
+foreach ($modversion['config'] as $setting) {
+    foreach (['title', 'description'] as $field) {
+        $label = $setting[$field] ?? null;
+        if (!is_string($label) || !preg_match('/^_[A-Z][A-Z0-9_]*$/D', $label) || !is_string($labels[$label] ?? null)) {
+            throw new RuntimeException("Invalid preference {$field} for {$setting['name']}.");
+        }
+    }
+}
 if ($modversion['min_xoops'] !== '2.7.5') {
     throw new RuntimeException('Expected a minimum of XOOPS 2.7.5.');
 }

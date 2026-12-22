@@ -1,5 +1,9 @@
 <h1>XoopsPoll changelog</h1>
 
+<h2>2.1.1 Final [2026-12-22]</h2>
+
+- Show translated labels and descriptions for the admin editor, sample button and developer tools preferences on XOOPS 2.7.5. Module updates preserve saved settings.
+
 <h2>2.1.0 Final [2026-12-21]</h2>
 
 - Identify the optional remote version helper as XoopsPoll (#4).

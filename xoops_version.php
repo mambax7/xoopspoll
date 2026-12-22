@@ -38,15 +38,14 @@
  **/
 require_once __DIR__ . '/preloads/autoloader.php';
 
-$moduleDirName      = basename(__DIR__);
-$moduleDirNameUpper = \mb_strtoupper($moduleDirName);
+$moduleDirName = basename(__DIR__);
 
 // ------------------- Information ------------------- /
 $modversion = [
-    'version'             => '2.1.0',
+    'version'             => '2.1.1',
     'module_status'       => 'Final',
     'module_github_repository' => 'mambax7/xoopspoll',
-    'release_date'        => '2026/12/21',
+    'release_date'        => '2026/12/22',
     'name'                => _MI_XOOPSPOLL_NAME,
     'description'         => _MI_XOOPSPOLL_DESC,
     'official'            => 0,     //1 indicates official XOOPS module supported by XOOPS Dev Team, 0 means 3rd party supported
@@ -236,8 +235,8 @@ $editorList    = array_flip($editorHandler->getList());
 
 $modversion['config'][] = [
     'name'        => 'editorAdmin',
-    'title'       => 'MI_XOOPSPOLL_EDITOR_ADMIN',
-    'description' => 'MI_XOOPSPOLL_EDITOR_ADMIN_DESC',
+    'title'       => '_MI_XOOPSPOLL_EDITOR_ADMIN',
+    'description' => '_MI_XOOPSPOLL_EDITOR_ADMIN_DESC',
     'formtype'    => 'select',
     'valuetype'   => 'text',
     'default'     => 'dhtmltextarea',
@@ -249,8 +248,8 @@ $modversion['config'][] = [
  */
 $modversion['config'][] = [
     'name'        => 'displaySampleButton',
-    'title'       => 'CO_' . $moduleDirNameUpper . '_' . 'SHOW_SAMPLE_BUTTON',
-    'description' => 'CO_' . $moduleDirNameUpper . '_' . 'SHOW_SAMPLE_BUTTON_DESC',
+    'title'       => '_MI_XOOPSPOLL_SHOW_SAMPLE_BUTTON',
+    'description' => '_MI_XOOPSPOLL_SHOW_SAMPLE_BUTTON_DESC',
     'formtype'    => 'yesno',
     'valuetype'   => 'int',
     'default'     => 1,
@@ -261,8 +260,8 @@ $modversion['config'][] = [
  */
 $modversion['config'][] = [
     'name'        => 'displayDeveloperTools',
-    'title'       => 'CO_' . $moduleDirNameUpper . '_' . 'SHOW_DEV_TOOLS',
-    'description' => 'CO_' . $moduleDirNameUpper . '_' . 'SHOW_DEV_TOOLS_DESC',
+    'title'       => '_MI_XOOPSPOLL_SHOW_DEV_TOOLS',
+    'description' => '_MI_XOOPSPOLL_SHOW_DEV_TOOLS_DESC',
     'formtype'    => 'yesno',
     'valuetype'   => 'int',
     'default'     => 0,
