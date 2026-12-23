@@ -36,11 +36,35 @@ class XoopsEditorHandler
 }
 
 $root = dirname(__DIR__);
+$constantsBeforeLanguage = get_defined_constants(true)['user'];
 require $root . '/language/english/modinfo.php';
+$labels = array_diff_key(get_defined_constants(true)['user'], $constantsBeforeLanguage);
 require $root . '/xoops_version.php';
+foreach ($modversion['config'] as $setting) {
+    foreach (['title', 'description'] as $field) {
+        $label = $setting[$field] ?? null;
+        if (!is_string($label) || !preg_match('/^_[A-Z][A-Z0-9_]*$/D', $label) || !is_string($labels[$label] ?? null)
+            || $labels[$label] === $label || trim($labels[$label]) === '') {
+            throw new RuntimeException("Invalid preference {$field} for {$setting['name']}.");
+        }
+    }
+}
 if ($modversion['min_xoops'] !== '2.7.5') {
     throw new RuntimeException('Expected a minimum of XOOPS 2.7.5.');
 }
+
+// XMF keeps at most eight characters of a prerelease suffix and ignores build metadata.
+[$version] = explode('+', $modversion['version'], 2);
+$versionParts = explode('-', $version, 2);
+$schemaVersion = str_replace('.', '_', $versionParts[0]);
+if (isset($versionParts[1])) {
+    $schemaVersion .= '_' . substr($versionParts[1], 0, 8);
+}
+$schema = $root . '/sql/xoopspoll_' . $schemaVersion . '_migrate.yml';
+if (!is_file($schema) || glob($root . '/sql/*_migrate.yml') !== [$schema]) {
+    throw new RuntimeException('Expected only ' . basename($schema) . ' in sql/.');
+}
+
 require $root . '/' . $modversion['onInstall'];
 
 class XoopsModule

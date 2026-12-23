@@ -69,10 +69,14 @@ define('_MI_XOOPSPOLL_ADABOUTDSC', 'Learn more about the XOOPS Poll Module');
 /**#@-*/
 
 //Config
-define('MI_XOOPSPOLL_EDITOR_ADMIN', 'Editor: Admin');
-define('MI_XOOPSPOLL_EDITOR_ADMIN_DESC', 'Select the Editor to use by the Admin');
-define('MI_XOOPSPOLL_EDITOR_USER', 'Editor: User');
-define('MI_XOOPSPOLL_EDITOR_USER_DESC', 'Select the Editor to use by the User');
+define('_MI_XOOPSPOLL_EDITOR_ADMIN', 'Editor: Admin');
+define('_MI_XOOPSPOLL_EDITOR_ADMIN_DESC', 'Select the Editor to use by the Admin');
+define('_MI_XOOPSPOLL_EDITOR_USER', 'Editor: User');
+define('_MI_XOOPSPOLL_EDITOR_USER_DESC', 'Select the Editor to use by the User');
+define('_MI_XOOPSPOLL_SHOW_SAMPLE_BUTTON', 'Show Sample Button?');
+define('_MI_XOOPSPOLL_SHOW_SAMPLE_BUTTON_DESC', 'If yes, the "Add Sample Data" button will be visible to the Admin. It is Yes as a default for first installation.');
+define('_MI_XOOPSPOLL_SHOW_DEV_TOOLS', 'Show Development Tools Button?');
+define('_MI_XOOPSPOLL_SHOW_DEV_TOOLS_DESC', 'If yes, the "Migrate" Tab and other Development tools will be visible to the Admin.');
 
 //Help
 define('_MI_XOOPSPOLL_DIRNAME', basename(dirname(__DIR__, 2)));
