@@ -1,8 +1,12 @@
-# XoopsPoll 2.1.0
+# XoopsPoll 2.1.1
 
 Create single-choice or multiple-choice polls, control voting periods and display results on your site.
 
 **Requires PHP 8.2 or later and XOOPS 2.7.5 or later.**
+
+## 2.1.1
+
+On XOOPS 2.7.5 the Preferences page shows translated labels and descriptions for the admin editor, sample button and developer tools settings. Saved settings are kept when the module is updated.
 
 ## 2.1.0 Final
 

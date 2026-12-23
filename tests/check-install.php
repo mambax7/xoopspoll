@@ -43,7 +43,8 @@ require $root . '/xoops_version.php';
 foreach ($modversion['config'] as $setting) {
     foreach (['title', 'description'] as $field) {
         $label = $setting[$field] ?? null;
-        if (!is_string($label) || !preg_match('/^_[A-Z][A-Z0-9_]*$/D', $label) || !is_string($labels[$label] ?? null)) {
+        if (!is_string($label) || !preg_match('/^_[A-Z][A-Z0-9_]*$/D', $label) || !is_string($labels[$label] ?? null)
+            || $labels[$label] === $label || trim($labels[$label]) === '') {
             throw new RuntimeException("Invalid preference {$field} for {$setting['name']}.");
         }
     }
